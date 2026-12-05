@@ -268,6 +268,7 @@ Waiting for cake...
 let ingredients=[];
 let baked=false;
 let chosenColour="pink";
+let lastPaintedColour="";
 
 const colours=[
 "pink",
@@ -345,6 +346,10 @@ cake.addEventListener("click",(e)=>{
 
 if(!baked) return;
 
+const rect=cake.getBoundingClientRect();
+const x=e.clientX-rect.left;
+const y=e.clientY-rect.top;
+
 const blob=
 document.createElement("div");
 
@@ -354,12 +359,13 @@ blob.style.background=
 chosenColour;
 
 blob.style.left=
-(e.offsetX-12)+"px";
+(x-12)+"px";
 
 blob.style.top=
-(e.offsetY-12)+"px";
+(y-12)+"px";
 
 cake.appendChild(blob);
+lastPaintedColour=chosenColour;
 
 });
 
@@ -420,6 +426,27 @@ topper.style.top="70px";
 cake.appendChild(topper);
 }
 
+function resetGame(){
+
+ingredients=[];
+baked=false;
+chosenColour="pink";
+lastPaintedColour="";
+
+document.getElementById(
+"ingredients"
+).innerHTML="Ingredients: None";
+
+document.getElementById(
+"bakeText"
+).innerHTML="Cake not baked.";
+
+document.querySelectorAll(
+"#cake .paint, #cake .sprinkle, #cake .topper"
+).forEach(el=>el.remove());
+
+}
+
 function packCake(){
 
 if(!baked){
@@ -433,7 +460,7 @@ return;
 
 let text="";
 
-if(chosenColour===wantedColour){
+if(lastPaintedColour===wantedColour){
 
 text=
 "⭐⭐⭐⭐⭐ Amazing! Perfect cake!";
@@ -450,6 +477,7 @@ document.getElementById(
 "review"
 ).innerHTML=text;
 
+resetGame();
 newOrder();
 
 }
