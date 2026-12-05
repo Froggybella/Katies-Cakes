@@ -1,6 +1,0 @@
-.cake-base{
-  width:220px;
-  height:110px;
-  background:#d6a76a;
-  border-radius:50% 50% 20px 20px;
-}
