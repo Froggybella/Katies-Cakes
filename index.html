@@ -4,385 +4,158 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Katie's Cakes</title>
-
 <style>
-:root{
-    --pink:#ff8fc7;
-    --pink-dark:#d94f98;
-    --cream:#fffaf0;
-    --ink:#573e4a;
-    --green:#78df7b;
-}
-
+:root{--pink:#ff8fc7;--pink-dark:#d94f98;--ink:#573e4a;--green:#78df7b;}
 *{box-sizing:border-box;}
-
-body{
-    margin:0;
-    color:var(--ink);
-    background:linear-gradient(135deg,#ffd9f0,#fff5d6);
-    font-family:Arial,sans-serif;
-    text-align:center;
-}
-
-h1{
-    background:var(--pink);
-    color:white;
-    margin:0;
-    padding:16px;
-}
-
+body{margin:0;color:var(--ink);background:linear-gradient(135deg,#ffd9f0,#fff5d6);font-family:Arial,sans-serif;text-align:center;}
+h1{background:var(--pink);color:white;margin:0;padding:16px;}
 h2,h3{color:#995274;}
-
-.bakery-header{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:18px;
-    padding:18px 12px 8px;
-}
-
-.bakery-header h2{margin:0 0 6px;}
-.bakery-header p{margin:0;}
-
-.frog{
-    width:100px;
-    height:100px;
-    flex:0 0 100px;
-    position:relative;
-}
-
-.head{
-    width:90px;
-    height:82px;
-    background:var(--green);
-    border-radius:50%;
-    position:absolute;
-    left:5px;
-    top:10px;
-}
-
-.eye{
-    width:27px;
-    height:27px;
-    background:white;
-    border-radius:50%;
-    position:absolute;
-    top:-7px;
-}
-.left{left:15px;}
-.right{right:15px;}
-.pupil{
-    width:11px;
-    height:11px;
-    background:black;
-    border-radius:50%;
-    margin:8px;
-}
-.cheek{
-    width:12px;
-    height:8px;
-    background:pink;
-    border-radius:50%;
-    position:absolute;
-    bottom:28px;
-}
-.cheek1{left:12px;}
-.cheek2{right:12px;}
-.smile{
-    width:32px;
-    height:16px;
-    border-bottom:3px solid black;
-    border-radius:0 0 50px 50px;
-    position:absolute;
-    bottom:14px;
-    left:29px;
-}
-
-.workflow{
-    display:flex;
-    align-items:stretch;
-    gap:14px;
-    max-width:1500px;
-    margin:12px auto 28px;
-    padding:0 16px 14px;
-    overflow-x:auto;
-    scroll-snap-type:x proximity;
-}
-
-.station{
-    flex:1 0 270px;
-    min-width:270px;
-    padding:16px;
-    background:rgba(255,255,255,.94);
-    border-radius:20px;
-    box-shadow:0 4px 12px rgba(0,0,0,.15);
-    scroll-snap-align:start;
-}
-
-.station h2{margin-top:4px;}
-
-.station-arrow{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex:0 0 24px;
-    color:var(--pink-dark);
-    font-size:30px;
-    font-weight:bold;
-}
-
-button{
-    padding:10px 13px;
-    margin:4px;
-    border:0;
-    border-radius:12px;
-    cursor:pointer;
-    font-weight:bold;
-    color:#573e4a;
-    transition:transform .15s ease, box-shadow .15s ease;
-}
-button:hover{transform:translateY(-2px);box-shadow:0 3px 8px #0002;}
-button:focus-visible{outline:3px solid #573e4a;outline-offset:2px;}
-
-.oven-stage{
-    position:relative;
-    height:142px;
-    margin:12px 0;
-    overflow:hidden;
-    border:8px solid #7b515c;
-    border-radius:18px;
-    background:linear-gradient(#553b4b,#352a36);
-}
-
-.oven-window{
-    position:absolute;
-    inset:9px;
-    overflow:hidden;
-    border:4px solid #d88b73;
-    border-radius:12px;
-    background:radial-gradient(ellipse at center,#ffcb78 0%,#e97852 48%,#75434b 100%);
-}
-
-.oven-window::before,.oven-window::after{
-    content:"";
-    position:absolute;
-    left:-5%;
-    width:110%;
-    height:8px;
-    border-radius:50%;
-    background:#f6d29a;
-    box-shadow:0 0 6px #fff3;
-}
-.oven-window::before{top:29px;}
-.oven-window::after{bottom:29px;}
-
-.oven-label{
-    position:absolute;
-    top:2px;
-    left:0;
-    right:0;
-    z-index:2;
-    color:white;
-    font-size:12px;
-    font-weight:bold;
-    letter-spacing:2px;
-    text-shadow:0 1px 3px #000;
-}
-
-.oven-cake{
-    position:absolute;
-    z-index:1;
-    left:50%;
-    top:50%;
-    width:64px;
-    height:36px;
-    border-radius:50% 50% 8px 8px;
-    background:linear-gradient(#ffe5b1,#d89a5e);
-    box-shadow:inset 0 7px 0 #fff0d4,0 6px 0 #8e593f;
-    transform:translate(-50%,-50%);
-}
-
-.oven-stage.baking .oven-cake{
-    animation:oven-pass 3s ease-in-out both;
-}
-
-@keyframes oven-pass{
-    0%{left:-45px;filter:brightness(.85);}
-    20%{filter:brightness(1.12);}
-    80%{filter:brightness(1.12);}
-    100%{left:calc(100% + 45px);filter:brightness(.95);}
-}
-
-.conveyor{
-    height:30px;
-    position:relative;
-    margin:6px -4px 8px;
-    overflow:hidden;
-    border:4px solid #9a7580;
-    border-radius:16px;
-    background:repeating-linear-gradient(90deg,#d7b6bf 0 18px,#997985 18px 22px);
-    background-size:44px 100%;
-}
-.conveyor::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:repeating-linear-gradient(90deg,transparent 0 18px,#fff8 18px 21px);
-    background-size:44px 100%;
-}
-.conveyor.moving{animation:beltscroll .35s linear infinite;}
-@keyframes beltscroll{to{background-position:44px 0;}}
-
-#cake{
-    width:300px;
-    height:220px;
-    margin:12px auto 0;
-    position:relative;
-    cursor:crosshair;
-    touch-action:none;
-}
-.cake-base{
-    width:220px;
-    height:110px;
-    position:absolute;
-    left:40px;
-    bottom:20px;
-    background:linear-gradient(#e6c08b,#d5a26b,#c48c58);
-    border-radius:50% 50% 15px 15px;
-    box-shadow:0 15px 25px rgba(0,0,0,.25);
-}
-.cake-top{
-    width:220px;
-    height:60px;
-    background:white;
-    border-radius:50%;
-    position:absolute;
-    left:40px;
-    top:45px;
-}
-.icing-canvas{
-    position:absolute;
-    inset:0;
-    width:300px;
-    height:220px;
-    pointer-events:none;
-}
-.sprinkle{
-    position:absolute;
-    width:8px;
-    height:4px;
-    border-radius:3px;
-}
-.topper{position:absolute;font-size:40px;}
-
-#review{min-height:24px;}
-
-@media(max-width:600px){
-    .bakery-header{gap:8px;}
-    .workflow{padding-left:12px;padding-right:12px;}
-    .station{flex-basis:260px;min-width:260px;}
-}
-
-@media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
-}
+.bakery-header{display:flex;align-items:center;justify-content:center;gap:18px;padding:18px 12px 8px;}
+.bakery-header h2{margin:0 0 6px;}.bakery-header p{margin:0;}
+.frog{width:100px;height:100px;flex:0 0 100px;position:relative;}
+.head{width:90px;height:82px;background:var(--green);border-radius:50%;position:absolute;left:5px;top:10px;}
+.eye{width:27px;height:27px;background:white;border-radius:50%;position:absolute;top:-7px;}
+.left{left:15px;}.right{right:15px;}
+.pupil{width:11px;height:11px;background:black;border-radius:50%;margin:8px;}
+.cheek{width:12px;height:8px;background:pink;border-radius:50%;position:absolute;bottom:28px;}
+.cheek1{left:12px;}.cheek2{right:12px;}
+.smile{width:32px;height:16px;border-bottom:3px solid black;border-radius:0 0 50px 50px;position:absolute;bottom:14px;left:29px;}
+.workflow{display:flex;align-items:stretch;gap:14px;max-width:1800px;margin:12px auto 28px;padding:0 16px 14px;overflow-x:auto;scroll-snap-type:x proximity;}
+.station{flex:1 0 270px;min-width:270px;padding:16px;background:rgba(255,255,255,.95);border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.15);scroll-snap-align:start;}
+.station h2{margin-top:4px;}.station-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 24px;color:var(--pink-dark);font-size:30px;font-weight:bold;}
+button{padding:10px 13px;margin:4px;border:0;border-radius:12px;cursor:pointer;font-weight:bold;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease;}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 3px 8px #0002;}
+button:disabled{opacity:.55;cursor:not-allowed;}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+.status{min-height:24px;font-weight:bold;color:#995274;}
+.conveyor{height:30px;position:relative;margin:10px -4px 8px;overflow:hidden;border:4px solid #9a7580;border-radius:16px;background:repeating-linear-gradient(90deg,#d7b6bf 0 18px,#997985 18px 22px);background-size:44px 100%;}
+.conveyor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,#fff8 18px 21px);background-size:44px 100%;}
+.conveyor.moving{animation:beltscroll .35s linear infinite;}@keyframes beltscroll{to{background-position:44px 0;}}
+/* Mixing bowl and stirring spoon */
+.bowl-scene{height:155px;display:flex;align-items:center;justify-content:center;}
+.mixing-bowl{position:relative;width:180px;height:118px;margin-top:12px;}
+.bowl-rim{position:absolute;z-index:2;left:8px;top:8px;width:164px;height:35px;border:7px solid #a56d85;border-radius:50%;background:#ffe5ef;}
+.bowl-body{position:absolute;left:15px;top:23px;width:150px;height:85px;overflow:hidden;border:7px solid #a56d85;border-top:0;border-radius:0 0 75px 75px;background:linear-gradient(90deg,#f5c8da,#ffeaf2 50%,#eeb6cc);}
+.batter{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#fff0b8,#e8bd6b);border-radius:50% 50% 45% 45%;transition:height .25s ease;}
+.mixing-bowl.mixed .batter{height:66%;}
+.spoon{position:absolute;z-index:3;left:82px;top:-1px;width:13px;height:84px;border-radius:9px;background:linear-gradient(90deg,#c8d0d5,#fff,#a9b5be);transform:rotate(25deg);transform-origin:50% 85%;}
+.spoon::before{content:"";position:absolute;top:-12px;left:-5px;width:23px;height:30px;border-radius:50%;background:linear-gradient(90deg,#aebac2,#fff,#aebac2);}
+.mixing-bowl.stirring .spoon{animation:stir .5s ease-in-out;}
+@keyframes stir{0%,100%{transform:rotate(25deg)}50%{transform:rotate(-25deg)}}
+.mold-options{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;}
+.mold-button{min-width:78px;background:#fff0f7;border:2px solid transparent;}
+.mold-button.selected{border-color:var(--pink-dark);background:#ffe0ef;box-shadow:0 0 0 2px #ffd0e5;}
+.mold-icon{display:block;font-size:26px;margin-bottom:3px;}
+.oven-stage{position:relative;height:142px;margin:12px 0;overflow:hidden;border:8px solid #7b515c;border-radius:18px;background:linear-gradient(#553b4b,#352a36);}
+.oven-window{position:absolute;inset:9px;overflow:hidden;border:4px solid #d88b73;border-radius:12px;background:radial-gradient(ellipse at center,#ffcb78 0%,#e97852 48%,#75434b 100%);}
+.oven-window::before,.oven-window::after{content:"";position:absolute;left:-5%;width:110%;height:8px;border-radius:50%;background:#f6d29a;box-shadow:0 0 6px #fff3;}
+.oven-window::before{top:29px;}.oven-window::after{bottom:29px;}
+.oven-label{position:absolute;top:2px;left:0;right:0;z-index:2;color:white;font-size:12px;font-weight:bold;letter-spacing:2px;text-shadow:0 1px 3px #000;}
+.oven-cake{position:absolute;z-index:1;left:50%;top:50%;width:64px;height:36px;border-radius:50% 50% 8px 8px;background:linear-gradient(#ffe5b1,#d89a5e);box-shadow:inset 0 7px 0 #fff0d4,0 6px 0 #8e593f;transform:translate(-50%,-50%);}
+.oven-stage.baking .oven-cake{animation:oven-pass 3s ease-in-out both;}
+@keyframes oven-pass{0%{left:-45px;filter:brightness(.85)}20%,80%{filter:brightness(1.12)}100%{left:calc(100% + 45px);filter:brightness(.95)}}
+#cake{width:300px;height:220px;margin:12px auto 0;position:relative;cursor:crosshair;touch-action:none;}
+.cake-base{width:220px;height:110px;position:absolute;left:40px;bottom:20px;background:linear-gradient(#e6c08b,#d5a26b,#c48c58);border-radius:50% 50% 15px 15px;box-shadow:0 15px 25px rgba(0,0,0,.25);}
+.cake-top{width:220px;height:60px;background:white;border-radius:50%;position:absolute;left:40px;top:45px;}
+#cake.shape-heart .cake-base,#cake.shape-heart .cake-top{clip-path:polygon(50% 96%,8% 57%,0 37%,5% 17%,20% 5%,36% 8%,50% 26%,64% 8%,80% 5%,95% 17%,100% 37%,92% 57%);border-radius:0;}
+#cake.shape-star .cake-base,#cake.shape-star .cake-top{clip-path:polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%);border-radius:0;}
+.icing-canvas{position:absolute;inset:0;width:300px;height:220px;pointer-events:none;}
+.sprinkle{position:absolute;width:8px;height:4px;border-radius:3px;}.topper{position:absolute;font-size:40px;}
+#review{min-height:24px;}.topper-button.selected{outline:3px solid var(--pink-dark);outline-offset:1px;background:#ffe0ef;}
+@media(max-width:600px){.bakery-header{gap:8px;}.workflow{padding-left:12px;padding-right:12px;}.station{flex-basis:260px;min-width:260px;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
 </style>
 </head>
-
 <body>
-<h1> Katie's Cakes Bakery </h1>
-
+<h1>Katie's Cakes Bakery</h1>
 <header class="bakery-header">
-    <div class="frog" aria-hidden="true">
-        <div class="head">
-            <div class="eye left"><div class="pupil"></div></div>
-            <div class="eye right"><div class="pupil"></div></div>
-            <div class="cheek cheek1"></div>
-            <div class="cheek cheek2"></div>
-            <div class="smile"></div>
-        </div>
-    </div>
-    <div>
-        <h2>Katie the Frog Baker</h2>
-        <p id="order" aria-live="polite"></p>
-    </div>
+    <div class="frog" aria-hidden="true"><div class="head">
+        <div class="eye left"><div class="pupil"></div></div><div class="eye right"><div class="pupil"></div></div>
+        <div class="cheek cheek1"></div><div class="cheek cheek2"></div><div class="smile"></div>
+    </div></div>
+    <div><h2>Katie the Frog Baker</h2><p id="order" aria-live="polite"></p></div>
 </header>
-
 <main class="workflow" aria-label="Bakery conveyor workflow">
     <section class="station">
-        <h2>1. Gather ingredients</h2>
-        <button onclick="collectIngredient('Flour')">Flour</button>
-        <button onclick="collectIngredient('Eggs')">Eggs</button>
-        <button onclick="collectIngredient('Milk')">Milk</button>
+        <h2>1. Gather &amp; mix</h2>
+        <button onclick="collectIngredient('Flour')">Flour</button><button onclick="collectIngredient('Eggs')">Eggs</button><button onclick="collectIngredient('Milk')">Milk</button>
         <p id="ingredients" aria-live="polite">Ingredients: None</p>
-        <div class="conveyor" aria-hidden="true"></div>
-        <small>Ingredients ride along the bakery line →</small>
-    </section>
-
-    <div class="station-arrow" aria-hidden="true">➜</div>
-
-    <section class="station">
-        <h2>2. Bake in the oven</h2>
-        <div class="oven-stage" id="ovenStage" role="img" aria-label="Bakery oven with a cake moving through">
-            <span class="oven-label">HOT OVEN</span>
-            <div class="oven-window"><div class="oven-cake"></div></div>
+        <div class="bowl-scene" aria-label="Mixing bowl with a spoon">
+            <div class="mixing-bowl" id="mixingBowl"><div class="bowl-rim"></div><div class="bowl-body"><div class="batter"></div></div><div class="spoon"></div></div>
         </div>
+        <button id="stirButton" onclick="stirBatter()">Stir batter (0/3)</button>
+        <p id="mixText" class="status" aria-live="polite">Add all ingredients, then stir until mixed.</p>
+        <div class="conveyor" aria-hidden="true"></div><small>Mix it well, then move along →</small>
+    </section>
+    <div class="station-arrow" aria-hidden="true">➜</div>
+    <section class="station">
+        <h2>2. Choose a mould</h2>
+        <p>Pick the mould the customer requested, then pour in the batter.</p>
+        <div class="mold-options">
+            <button class="mold-button" data-mold="round" onclick="selectMold('round')"><span class="mold-icon">⚪</span>Round</button>
+            <button class="mold-button" data-mold="heart" onclick="selectMold('heart')"><span class="mold-icon">💗</span>Heart</button>
+            <button class="mold-button" data-mold="star" onclick="selectMold('star')"><span class="mold-icon">⭐</span>Star</button>
+        </div>
+        <p id="moldText" class="status" aria-live="polite">Choose a mould after mixing the batter.</p>
+        <button id="pourButton" onclick="pourBatter()">Pour batter into mould</button>
+        <p id="pourText" aria-live="polite">The mould is ready for batter.</p>
+        <div class="conveyor" aria-hidden="true"></div>
+    </section>
+    <div class="station-arrow" aria-hidden="true">➜</div>
+    <section class="station">
+        <h2>3. Bake in the oven</h2>
+        <div class="oven-stage" id="ovenStage" role="img" aria-label="Bakery oven with a cake moving through"><span class="oven-label">HOT OVEN</span><div class="oven-window"><div class="oven-cake"></div></div></div>
         <button id="bakeButton" onclick="bakeCake()">Send cake through oven</button>
-        <p id="bakeText" aria-live="polite">Add ingredients, then start baking.</p>
+        <p id="bakeText" class="status" aria-live="polite">Pour batter into a mould first.</p>
         <div class="conveyor" id="ovenBelt" aria-hidden="true"></div>
     </section>
-
     <div class="station-arrow" aria-hidden="true">➜</div>
-
     <section class="station">
-        <h2>3. Decorate</h2>
-        <p>Pick icing, then click and drag across the cake to spread it.</p>
+        <h2>4. Decorate</h2>
+        <p>Choose the customer's cream colour and requested fondant toppings.</p>
         <div>
-            <button onclick="setColour('pink')" style="background:pink">Pink</button>
-            <button onclick="setColour('aqua')" style="background:aqua">Aqua</button>
-            <button onclick="setColour('yellow')" style="background:yellow">Yellow</button>
-            <button onclick="setColour('purple')" style="background:purple;color:white">Purple</button>
-            <button onclick="setColour('green')" style="background:green;color:white">Green</button>
+            <button onclick="setColour('pink')" style="background:pink">Pink cream</button><button onclick="setColour('aqua')" style="background:aqua">Aqua cream</button><button onclick="setColour('yellow')" style="background:yellow">Yellow cream</button><button onclick="setColour('purple')" style="background:purple;color:white">Purple cream</button><button onclick="setColour('green')" style="background:green;color:white">Green cream</button>
         </div>
-        <h3>Fondant toppers</h3>
-        <button onclick="addTopper('🎂')">Birthday</button>
-        <button onclick="addTopper('🐸')">Frog</button>
-        <button onclick="addTopper('🌸')">Flower</button>
-        <button onclick="addTopper('⭐')">Star</button>
+        <p id="colourText" class="status" aria-live="polite">Selected cream: pink</p>
+        <h3>Fondant toppings</h3>
+        <button class="topper-button" data-icon="🎂" onclick="addTopper('🎂',this)">🎂 Birthday</button><button class="topper-button" data-icon="🐸" onclick="addTopper('🐸',this)">🐸 Frog</button><button class="topper-button" data-icon="🌸" onclick="addTopper('🌸',this)">🌸 Flower</button><button class="topper-button" data-icon="⭐" onclick="addTopper('⭐',this)">⭐ Star</button>
         <button onclick="addSprinkles()">Add sprinkles</button>
-        <div id="cake" aria-label="Cake decorating area">
-            <div class="cake-top"></div>
-            <div class="cake-base"></div>
-            <canvas id="icingCanvas" class="icing-canvas" width="300" height="220" aria-label="Cake icing"></canvas>
-        </div>
+        <p>Click and drag across the cake to spread cream.</p>
+        <div id="cake" aria-label="Cake decorating area"><div class="cake-top"></div><div class="cake-base"></div><canvas id="icingCanvas" class="icing-canvas" width="300" height="220" aria-label="Cake icing"></canvas></div>
         <div class="conveyor" aria-hidden="true"></div>
     </section>
-
     <div class="station-arrow" aria-hidden="true">➜</div>
-
     <section class="station">
-        <h2>4. Pack and deliver</h2>
-        <p>Happy customer? Send your finished cake out the door!</p>
-        <button onclick="packCake()">Pack cake</button>
-        <p id="review" aria-live="polite">Waiting for cake...</p>
-        <div class="conveyor" aria-hidden="true"></div>
-        <small>Fresh from Katie's bakery 🐸</small>
+        <h2>5. Pack &amp; deliver</h2><p>Finish the customer's cake and send it out!</p>
+        <button onclick="packCake()">Pack cake</button><p id="review" aria-live="polite">Waiting for cake...</p>
+        <div class="conveyor" aria-hidden="true"></div><small>Fresh from Katie's bakery 🐸</small>
     </section>
 </main>
-
 <script>
 let ingredients=[];
+let stirCount=0;
+let batterMixed=false;
+let selectedMold="";
+let batterPoured=false;
 let baked=false;
 let baking=false;
 let chosenColour="pink";
 let lastPaintedColour="";
-
+let selectedToppings=[];
 const colours=["pink","aqua","yellow","purple","green"];
+const molds=["round","heart","star"];
+const toppingOptions=["🎂","🐸","🌸","⭐"];
 let wantedColour="";
+let wantedMold="";
+let wantedToppings=[];
 
 function newOrder(){
     wantedColour=colours[Math.floor(Math.random()*colours.length)];
-    document.getElementById("order").textContent="Customer wants a "+wantedColour+" cake!";
+    wantedMold=molds[Math.floor(Math.random()*molds.length)];
+    const shuffled=[...toppingOptions].sort(()=>Math.random()-.5);
+    wantedToppings=shuffled.slice(0,Math.random()<.65?1:2);
+    const moldName=wantedMold.charAt(0).toUpperCase()+wantedMold.slice(1);
+    document.getElementById("order").textContent=`Customer order: ${moldName} mould, ${wantedColour} cream, and ${wantedToppings.join(" + ")} fondant topping${wantedToppings.length>1?"s":""}.`;
 }
 newOrder();
 
@@ -390,138 +163,114 @@ function collectIngredient(item){
     if(!ingredients.includes(item)) ingredients.push(item);
     document.getElementById("ingredients").textContent="Ingredients: "+ingredients.join(", ");
 }
-
+function stirBatter(){
+    if(ingredients.length<3){document.getElementById("mixText").textContent="Add flour, eggs and milk before stirring.";return;}
+    if(batterMixed)return;
+    stirCount++;
+    const bowl=document.getElementById("mixingBowl");
+    bowl.classList.remove("stirring");void bowl.offsetWidth;bowl.classList.add("stirring");
+    document.getElementById("stirButton").textContent=`Stir batter (${stirCount}/3)`;
+    if(stirCount>=3){
+        batterMixed=true;bowl.classList.add("mixed");
+        document.getElementById("stirButton").textContent="Batter mixed!";
+        document.getElementById("stirButton").disabled=true;
+        document.getElementById("mixText").textContent="Lovely, smooth batter is ready for the mould!";
+    }else document.getElementById("mixText").textContent="Keep stirring until smooth…";
+}
+function selectMold(mold){
+    if(batterPoured)return;
+    selectedMold=mold;
+    document.querySelectorAll(".mold-button").forEach(button=>button.classList.toggle("selected",button.dataset.mold===mold));
+    document.getElementById("moldText").textContent="Selected mould: "+mold+".";
+}
+function pourBatter(){
+    if(!batterMixed){document.getElementById("pourText").textContent="Mix the batter first by stirring three times.";return;}
+    if(!selectedMold){document.getElementById("pourText").textContent="Choose a mould before pouring.";return;}
+    batterPoured=true;
+    document.getElementById("cake").classList.add("shape-"+selectedMold);
+    document.getElementById("pourButton").disabled=true;
+    document.querySelectorAll(".mold-button").forEach(button=>button.disabled=true);
+    document.getElementById("pourText").textContent=`Batter poured into the ${selectedMold} mould! Ready for the oven.`;
+    document.getElementById("bakeText").textContent="Ready to go through the oven.";
+}
 function bakeCake(){
-    if(baking) return;
-    if(ingredients.length<3){
-        alert("Add flour, eggs and milk first!");
-        return;
-    }
-
+    if(baking||baked)return;
+    if(!batterPoured){document.getElementById("bakeText").textContent="Mix the batter, choose a mould, and pour it in first.";return;}
     baking=true;
-    baked=false;
-    const stage=document.getElementById("ovenStage");
-    const belt=document.getElementById("ovenBelt");
-    const bakeText=document.getElementById("bakeText");
-    const button=document.getElementById("bakeButton");
-    stage.classList.remove("baking");
-    void stage.offsetWidth;
-    stage.classList.add("baking");
-    belt.classList.add("moving");
-    button.disabled=true;
-    bakeText.textContent="Cake is traveling through the warm oven...";
-
+    const stage=document.getElementById("ovenStage"),belt=document.getElementById("ovenBelt"),button=document.getElementById("bakeButton");
+    stage.classList.remove("baking");void stage.offsetWidth;stage.classList.add("baking");belt.classList.add("moving");button.disabled=true;
+    document.getElementById("bakeText").textContent="Your cake is traveling through the warm oven…";
     window.setTimeout(()=>{
-        stage.classList.remove("baking");
-        belt.classList.remove("moving");
-        baking=false;
-        baked=true;
-        button.disabled=false;
-        bakeText.textContent="Cake baked perfectly! Ready to decorate.";
+        stage.classList.remove("baking");belt.classList.remove("moving");baking=false;baked=true;
+        button.textContent="Cake baked!";
+        document.getElementById("bakeText").textContent="Cake baked perfectly! Decorate it to match the order.";
     },3000);
 }
-
-function setColour(colour){chosenColour=colour;}
-
+function setColour(colour){
+    chosenColour=colour;
+    document.getElementById("colourText").textContent="Selected cream: "+colour;
+}
 const cake=document.getElementById("cake");
 const icingCanvas=document.getElementById("icingCanvas");
 const icingContext=icingCanvas.getContext("2d");
-let isPainting=false;
-let previousPoint=null;
-
+let isPainting=false,previousPoint=null;
 function getCakePoint(event){
     const rect=cake.getBoundingClientRect();
-    return {
-        x:(event.clientX-rect.left)*(icingCanvas.width/rect.width),
-        y:(event.clientY-rect.top)*(icingCanvas.height/rect.height)
-    };
+    return{x:(event.clientX-rect.left)*(icingCanvas.width/rect.width),y:(event.clientY-rect.top)*(icingCanvas.height/rect.height)};
 }
-
-cake.addEventListener("pointerdown",(event)=>{
-    if(!baked) return;
-    isPainting=true;
-    cake.setPointerCapture(event.pointerId);
-    previousPoint=getCakePoint(event);
-    icingContext.fillStyle=chosenColour;
-    icingContext.beginPath();
-    icingContext.arc(previousPoint.x,previousPoint.y,13,0,Math.PI*2);
-    icingContext.fill();
-    lastPaintedColour=chosenColour;
+cake.addEventListener("pointerdown",event=>{
+    if(!baked)return;
+    isPainting=true;cake.setPointerCapture(event.pointerId);previousPoint=getCakePoint(event);
+    icingContext.fillStyle=chosenColour;icingContext.beginPath();icingContext.arc(previousPoint.x,previousPoint.y,13,0,Math.PI*2);icingContext.fill();lastPaintedColour=chosenColour;
 });
-
-cake.addEventListener("pointermove",(event)=>{
-    if(!isPainting || !baked) return;
-    const point=getCakePoint(event);
-    icingContext.beginPath();
-    icingContext.moveTo(previousPoint.x,previousPoint.y);
-    icingContext.lineTo(point.x,point.y);
-    icingContext.strokeStyle=chosenColour;
-    icingContext.lineWidth=26;
-    icingContext.lineCap="round";
-    icingContext.lineJoin="round";
-    icingContext.stroke();
-    previousPoint=point;
-    lastPaintedColour=chosenColour;
+cake.addEventListener("pointermove",event=>{
+    if(!isPainting||!baked)return;
+    const point=getCakePoint(event);icingContext.beginPath();icingContext.moveTo(previousPoint.x,previousPoint.y);icingContext.lineTo(point.x,point.y);
+    icingContext.strokeStyle=chosenColour;icingContext.lineWidth=26;icingContext.lineCap="round";icingContext.lineJoin="round";icingContext.stroke();previousPoint=point;lastPaintedColour=chosenColour;
 });
-
 function stopPainting(){isPainting=false;previousPoint=null;}
-cake.addEventListener("pointerup",stopPainting);
-cake.addEventListener("pointercancel",stopPainting);
-cake.addEventListener("lostpointercapture",stopPainting);
-
+cake.addEventListener("pointerup",stopPainting);cake.addEventListener("pointercancel",stopPainting);cake.addEventListener("lostpointercapture",stopPainting);
 function addSprinkles(){
-    if(!baked) return;
+    if(!baked)return;
     const sprinkleColours=["red","yellow","blue","green","purple","pink"];
     for(let i=0;i<35;i++){
-        const sprinkle=document.createElement("div");
-        sprinkle.className="sprinkle";
-        sprinkle.style.left=(Math.random()*220+40)+"px";
-        sprinkle.style.top=(Math.random()*90+45)+"px";
-        sprinkle.style.background=sprinkleColours[Math.floor(Math.random()*sprinkleColours.length)];
-        sprinkle.style.transform="rotate("+(Math.random()*180)+"deg)";
-        cake.appendChild(sprinkle);
+        const sprinkle=document.createElement("div");sprinkle.className="sprinkle";
+        sprinkle.style.left=(Math.random()*220+40)+"px";sprinkle.style.top=(Math.random()*90+45)+"px";
+        sprinkle.style.background=sprinkleColours[Math.floor(Math.random()*sprinkleColours.length)];sprinkle.style.transform="rotate("+(Math.random()*180)+"deg)";cake.appendChild(sprinkle);
     }
 }
-
-function addTopper(icon){
-    if(!baked) return;
-    const topper=document.createElement("div");
-    topper.className="topper";
-    topper.textContent=icon;
-    topper.style.left="125px";
-    topper.style.top="70px";
-    cake.appendChild(topper);
+function addTopper(icon,button){
+    if(!baked)return;
+    const existing=cake.querySelector(`[data-topping="${icon}"]`);
+    if(existing){existing.remove();selectedToppings=selectedToppings.filter(item=>item!==icon);button.classList.remove("selected");return;}
+    selectedToppings.push(icon);button.classList.add("selected");
+    const topper=document.createElement("div");topper.className="topper";topper.dataset.topping=icon;topper.textContent=icon;
+    const index=selectedToppings.length-1;topper.style.left=(75+index*48)+"px";topper.style.top="70px";cake.appendChild(topper);
 }
-
 function resetGame(){
-    ingredients=[];
-    baked=false;
-    baking=false;
-    chosenColour="pink";
-    lastPaintedColour="";
+    ingredients=[];stirCount=0;batterMixed=false;selectedMold="";batterPoured=false;baked=false;baking=false;chosenColour="pink";lastPaintedColour="";selectedToppings=[];
     icingContext.clearRect(0,0,icingCanvas.width,icingCanvas.height);
     document.getElementById("ingredients").textContent="Ingredients: None";
-    document.getElementById("bakeText").textContent="Add ingredients, then start baking.";
-    document.getElementById("bakeButton").disabled=false;
-    document.getElementById("ovenStage").classList.remove("baking");
-    document.getElementById("ovenBelt").classList.remove("moving");
+    document.getElementById("mixText").textContent="Add all ingredients, then stir until mixed.";
+    document.getElementById("stirButton").textContent="Stir batter (0/3)";document.getElementById("stirButton").disabled=false;
+    document.getElementById("mixingBowl").classList.remove("mixed","stirring");
+    document.getElementById("moldText").textContent="Choose a mould after mixing the batter.";
+    document.getElementById("pourText").textContent="The mould is ready for batter.";document.getElementById("pourButton").disabled=false;
+    document.querySelectorAll(".mold-button").forEach(button=>{button.disabled=false;button.classList.remove("selected");});
+    document.getElementById("cake").classList.remove("shape-round","shape-heart","shape-star");
+    document.getElementById("bakeText").textContent="Pour batter into a mould first.";document.getElementById("bakeButton").disabled=false;document.getElementById("bakeButton").textContent="Send cake through oven";
+    document.getElementById("ovenStage").classList.remove("baking");document.getElementById("ovenBelt").classList.remove("moving");
+    document.getElementById("colourText").textContent="Selected cream: pink";
+    document.querySelectorAll(".topper-button").forEach(button=>button.classList.remove("selected"));
     document.querySelectorAll("#cake .sprinkle, #cake .topper").forEach(el=>el.remove());
 }
-
 function packCake(){
-    if(!baked){
-        alert("Bake the cake first!");
-        return;
-    }
-    let text;
-    if(lastPaintedColour===wantedColour){
-        text="⭐⭐⭐⭐⭐ Amazing! Perfect cake!";
-    }else{
-        text="⭐⭐⭐ Nice cake, but I ordered "+wantedColour+".";
-    }
-    document.getElementById("review").textContent=text;
-    resetGame();
-    newOrder();
+    if(!baked){document.getElementById("review").textContent="Bake the cake before packing it.";return;}
+    const wantedSorted=[...wantedToppings].sort().join("");
+    const selectedSorted=[...selectedToppings].sort().join("");
+    const perfect=selectedMold===wantedMold&&lastPaintedColour===wantedColour&&selectedSorted===wantedSorted;
+    document.getElementById("review").textContent=perfect?"⭐⭐⭐⭐⭐ Amazing! You made exactly what the customer ordered!":"⭐⭐⭐ Nice cake! Check the next customer's mould, cream colour, and fondant topping request carefully.";
+    resetGame();newOrder();
 }
 </script>
 </body>
