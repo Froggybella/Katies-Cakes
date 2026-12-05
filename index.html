@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katie's Cakes</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(#ffd9f0,#fff5d6);
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+
+h1{
+    background:#ff8fc7;
+    color:white;
+    margin:0;
+    padding:15px;
+}
+
+.section{
+    background:white;
+    margin:20px auto;
+    max-width:900px;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+button{
+    padding:10px 15px;
+    margin:4px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* CUTE KATIE */
+
+.frog{
+    width:140px;
+    height:140px;
+    margin:auto;
+    position:relative;
+}
+
+.head{
+    width:120px;
+    height:110px;
+    background:#78df7b;
+    border-radius:50%;
+    position:absolute;
+    left:10px;
+}
+
+.eye{
+    width:35px;
+    height:35px;
+    background:#89f08c;
+    border-radius:50%;
+    position:absolute;
+    top:-10px;
+}
+
+.left{left:20px;}
+.right{right:20px;}
+
+.pupil{
+    width:14px;
+    height:14px;
+    background:black;
+    border-radius:50%;
+    margin:10px;
+}
+
+.cheek{
+    width:15px;
+    height:10px;
+    background:pink;
+    border-radius:50%;
+    position:absolute;
+    bottom:38px;
+}
+
+.cheek1{
+    left:18px;
+}
+
+.cheek2{
+    right:18px;
+}
+
+.smile{
+    width:40px;
+    height:20px;
+    border-bottom:4px solid black;
+    border-radius:0 0 50px 50px;
+    position:absolute;
+    bottom:20px;
+    left:40px;
+}
+
+/* CAKE */
+
+#cake{
+    width:300px;
+    height:220px;
+    margin:auto;
+    position:relative;
+    cursor:crosshair;
+}
+
+.cake-base{
+    width:220px;
+    height:110px;
+    position:absolute;
+    left:40px;
+    bottom:20px;
+
+    background:linear-gradient(
+    #e6c08b,
+    #d5a26b,
+    #c48c58);
+
+    border-radius:50% 50% 15px 15px;
+
+    box-shadow:
+      0 15px 25px rgba(0,0,0,.25);
+}
+
+.cake-top{
+    width:220px;
+    height:60px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    left:40px;
+    top:45px;
+}
+
+.paint{
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    position:absolute;
+}
+
+.sprinkle{
+    position:absolute;
+    width:8px;
+    height:4px;
+    border-radius:3px;
+}
+
+.topper{
+    position:absolute;
+    font-size:40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Katie's Cakes</h1>
+
+<div class="section">
+
+<div class="frog">
+<div class="head">
+
+<div class="eye left">
+<div class="pupil"></div>
+</div>
+
+<div class="eye right">
+<div class="pupil"></div>
+</div>
+
+<div class="cheek cheek1"></div>
+<div class="cheek cheek2"></div>
+
+<div class="smile"></div>
+
+</div>
+</div>
+
+<h2>Katie the Frog Baker</h2>
+
+<p id="order"></p>
+
+</div>
+
+<div class="section">
+
+<h2>Ingredients</h2>
+
+<button onclick="collectIngredient('Flour')">Flour</button>
+<button onclick="collectIngredient('Eggs')">Eggs</button>
+<button onclick="collectIngredient('Milk')">Milk</button>
+
+<p id="ingredients">Ingredients: None</p>
+
+</div>
+
+<div class="section">
+
+<h2>Bake</h2>
+
+<button onclick="bakeCake()">Bake Cake</button>
+
+<p id="bakeText">Cake not baked.</p>
+
+</div>
+
+<div class="section">
+
+<h2>Icing Colours</h2>
+
+<button onclick="setColour('pink')" style="background:pink">Pink</button>
+<button onclick="setColour('aqua')" style="background:aqua">Aqua</button>
+<button onclick="setColour('yellow')" style="background:yellow">Yellow</button>
+<button onclick="setColour('purple')" style="background:purple;color:white">Purple</button>
+<button onclick="setColour('green')" style="background:green;color:white">Green</button>
+
+<p>Choose a colour, then click on the cake to spread icing!</p>
+
+<h3>Fondant Toppers</h3>
+
+<button onclick="addTopper('🎂')">Birthday</button>
+<button onclick="addTopper('🐸')">Frog</button>
+<button onclick="addTopper('🌸')">Flower</button>
+<button onclick="addTopper('⭐')">Star</button>
+
+<button onclick="addSprinkles()">
+Sprinkles
+</button>
+
+<div id="cake">
+
+<div class="cake-top"></div>
+<div class="cake-base"></div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<button onclick="packCake()">
+Pack Cake
+</button>
+
+<p id="review">
+Waiting for cake...
+</p>
+
+</div>
+
+<script>
+
+let ingredients=[];
+let baked=false;
+let chosenColour="pink";
+
+const colours=[
+"pink",
+"aqua",
+"yellow",
+"purple",
+"green"
+];
+
+let wantedColour="";
+
+function newOrder(){
+
+wantedColour=
+colours[Math.floor(
+Math.random()*colours.length)];
+
+document.getElementById("order").innerHTML=
+"Customer wants a " +
+wantedColour +
+" cake!";
+}
+
+newOrder();
+
+function collectIngredient(item){
+
+if(!ingredients.includes(item))
+ingredients.push(item);
+
+document.getElementById(
+"ingredients"
+).innerHTML=
+"Ingredients: " +
+ingredients.join(", ");
+}
+
+function bakeCake(){
+
+if(ingredients.length<3){
+
+alert(
+"Add flour, eggs and milk first!"
+);
+
+return;
+}
+
+document.getElementById(
+"bakeText"
+).innerHTML=
+"Baking...";
+
+setTimeout(()=>{
+
+baked=true;
+
+document.getElementById(
+"bakeText"
+).innerHTML=
+"Cake baked perfectly!";
+
+},3000);
+
+}
+
+function setColour(colour){
+chosenColour=colour;
+}
+
+const cake=
+document.getElementById("cake");
+
+cake.addEventListener("click",(e)=>{
+
+if(!baked) return;
+
+const blob=
+document.createElement("div");
+
+blob.className="paint";
+
+blob.style.background=
+chosenColour;
+
+blob.style.left=
+(e.offsetX-12)+"px";
+
+blob.style.top=
+(e.offsetY-12)+"px";
+
+cake.appendChild(blob);
+
+});
+
+function addSprinkles(){
+
+if(!baked) return;
+
+for(let i=0;i<35;i++){
+
+let s=
+document.createElement("div");
+
+s.className="sprinkle";
+
+s.style.left=
+(Math.random()*220+40)+"px";
+
+s.style.top=
+(Math.random()*90+45)+"px";
+
+const colours=[
+"red",
+"yellow",
+"blue",
+"green",
+"purple",
+"pink"
+];
+
+s.style.background=
+colours[Math.floor(
+Math.random()*colours.length)];
+
+s.style.transform=
+"rotate("+
+(Math.random()*180)
++"deg)";
+
+cake.appendChild(s);
+
+}
+}
+
+function addTopper(icon){
+
+if(!baked) return;
+
+let topper=
+document.createElement("div");
+
+topper.className="topper";
+
+topper.innerHTML=icon;
+
+topper.style.left="125px";
+topper.style.top="70px";
+
+cake.appendChild(topper);
+}
+
+function packCake(){
+
+if(!baked){
+
+alert(
+"Bake the cake first!"
+);
+
+return;
+}
+
+let text="";
+
+if(chosenColour===wantedColour){
+
+text=
+"⭐⭐⭐⭐⭐ Amazing! Perfect cake!";
+
+}else{
+
+text=
+"⭐⭐⭐ Nice cake, but I ordered " +
+wantedColour + ".";
+
+}
+
+document.getElementById(
+"review"
+).innerHTML=text;
+
+newOrder();
+
+}
+
+</script>
+
+</body>
+</html>
