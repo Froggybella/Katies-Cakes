@@ -115,6 +115,7 @@ button:hover{
     margin:auto;
     position:relative;
     cursor:crosshair;
+    touch-action:none;
 }
 
 .cake-base{
@@ -145,11 +146,12 @@ button:hover{
     top:45px;
 }
 
-.paint{
-    width:24px;
-    height:24px;
-    border-radius:50%;
+.icing-canvas{
     position:absolute;
+    inset:0;
+    width:300px;
+    height:220px;
+    pointer-events:none;
 }
 
 .sprinkle{
@@ -229,7 +231,7 @@ button:hover{
 <button onclick="setColour('purple')" style="background:purple;color:white">Purple</button>
 <button onclick="setColour('green')" style="background:green;color:white">Green</button>
 
-<p>Choose a colour, then click on the cake to spread icing!</p>
+<p>Choose a colour, then click and drag on the cake to spread icing!</p>
 
 <h3>Fondant Toppers</h3>
 
@@ -246,6 +248,7 @@ Sprinkles
 
 <div class="cake-top"></div>
 <div class="cake-base"></div>
+<canvas id="icingCanvas" class="icing-canvas" width="300" height="220" aria-label="Cake icing"></canvas>
 
 </div>
 
@@ -341,33 +344,62 @@ chosenColour=colour;
 
 const cake=
 document.getElementById("cake");
+const icingCanvas=document.getElementById("icingCanvas");
+const icingContext=icingCanvas.getContext("2d");
+let isPainting=false;
+let previousPoint=null;
 
-cake.addEventListener("click",(e)=>{
+function getCakePoint(event){
+const rect=cake.getBoundingClientRect();
+return {
+ x:(event.clientX-rect.left)*(icingCanvas.width/rect.width),
+ y:(event.clientY-rect.top)*(icingCanvas.height/rect.height)
+};
+}
+
+cake.addEventListener("pointerdown",(event)=>{
 
 if(!baked) return;
 
-const rect=cake.getBoundingClientRect();
-const x=e.clientX-rect.left;
-const y=e.clientY-rect.top;
+isPainting=true;
+cake.setPointerCapture(event.pointerId);
+previousPoint=getCakePoint(event);
 
-const blob=
-document.createElement("div");
-
-blob.className="paint";
-
-blob.style.background=
-chosenColour;
-
-blob.style.left=
-(x-12)+"px";
-
-blob.style.top=
-(y-12)+"px";
-
-cake.appendChild(blob);
+// A rounded dab at the start makes the icing stroke look smooth.
+icingContext.fillStyle=chosenColour;
+icingContext.beginPath();
+icingContext.arc(previousPoint.x,previousPoint.y,13,0,Math.PI*2);
+icingContext.fill();
 lastPaintedColour=chosenColour;
 
 });
+
+cake.addEventListener("pointermove",(event)=>{
+
+if(!isPainting || !baked) return;
+
+const point=getCakePoint(event);
+icingContext.beginPath();
+icingContext.moveTo(previousPoint.x,previousPoint.y);
+icingContext.lineTo(point.x,point.y);
+icingContext.strokeStyle=chosenColour;
+icingContext.lineWidth=26;
+icingContext.lineCap="round";
+icingContext.lineJoin="round";
+icingContext.stroke();
+previousPoint=point;
+lastPaintedColour=chosenColour;
+
+});
+
+function stopPainting(){
+isPainting=false;
+previousPoint=null;
+}
+
+cake.addEventListener("pointerup",stopPainting);
+cake.addEventListener("pointercancel",stopPainting);
+cake.addEventListener("lostpointercapture",stopPainting);
 
 function addSprinkles(){
 
@@ -433,6 +465,8 @@ baked=false;
 chosenColour="pink";
 lastPaintedColour="";
 
+icingContext.clearRect(0,0,icingCanvas.width,icingCanvas.height);
+
 document.getElementById(
 "ingredients"
 ).innerHTML="Ingredients: None";
@@ -442,7 +476,7 @@ document.getElementById(
 ).innerHTML="Cake not baked.";
 
 document.querySelectorAll(
-"#cake .paint, #cake .sprinkle, #cake .topper"
+"#cake .sprinkle, #cake .topper"
 ).forEach(el=>el.remove());
 
 }
