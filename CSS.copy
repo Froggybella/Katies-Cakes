@@ -1,7 +1,0 @@
-.cake-base{
-  background:linear-gradient(
-    #e8c18b 0%,
-    #d6a76a 50%,
-    #c9965c 100%
-  );
-}
