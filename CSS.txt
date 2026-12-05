@@ -1,0 +1,9 @@
+#cake{
+  transform:perspective(800px)
+           rotateX(15deg);
+}
+
+.cake-base{
+  box-shadow:
+    0 15px 25px rgba(0,0,0,.25);
+}

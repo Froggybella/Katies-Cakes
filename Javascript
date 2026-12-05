@@ -1,0 +1,17 @@
+painting=true;
+cake.addEventListener("mousemove",e=>{
+   if(!painting) return;
+
+   const blob=document.createElement("div");
+
+   blob.style.width="25px";
+   blob.style.height="25px";
+   blob.style.borderRadius="50%";
+   blob.style.background=chosenColour;
+   blob.style.position="absolute";
+
+   blob.style.left=e.offsetX+"px";
+   blob.style.top=e.offsetY+"px";
+
+   cake.appendChild(blob);
+});

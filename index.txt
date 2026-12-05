@@ -1,0 +1,21 @@
+<h2>Fondant Toppings</h2>
+
+<button onclick="addTopper('🎉')">
+Happy Birthday
+</button>
+
+<button onclick="addTopper('🐸')">
+Frog
+</button>
+
+<button onclick="addTopper('🌸')">
+Flowers
+</button>
+
+<button onclick="addTopper('❤️')">
+Heart
+</button>
+
+<button onclick="addTopper('⭐')">
+Stars
+</button>
