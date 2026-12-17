@@ -4,48 +4,160 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Katie's Cakes</title>
+<link rel="icon" href="data:,">
 <style>
 :root{--pink:#ff8fc7;--pink-dark:#d94f98;--ink:#573e4a;--green:#78df7b;}
 *{box-sizing:border-box;}
 body{margin:0;color:var(--ink);background:linear-gradient(135deg,#ffd9f0,#fff5d6);font-family:Arial,sans-serif;text-align:center;}
 h1{background:var(--pink);color:white;margin:0;padding:16px;}
 h2,h3{color:#995274;}
+[hidden]{display:none!important;}
 .account-card{max-width:560px;margin:22px auto;padding:20px;background:#fff;border-radius:20px;box-shadow:0 4px 12px #0002;}
 .account-card input{width:min(100%,300px);padding:12px;border:2px solid #efb6d2;border-radius:10px;font:inherit;}
 .account-note{font-size:.92rem;line-height:1.5;}
-#gameApp[hidden],#accountScreen[hidden]{display:none;}
-.player-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin:12px auto;padding:12px;max-width:900px;background:#fff;border-radius:16px;box-shadow:0 3px 10px #0002;}
+.player-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:12px auto 8px;padding:10px 12px;max-width:900px;background:#fff;border-radius:16px;box-shadow:0 3px 10px #0002;}
 .player-bar p{margin:0;font-weight:bold;}
 .money{color:#287747;font-size:1.2rem;}
-.bakery-header{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 12px 8px;}
+.streak-pill{background:#fff1d6;border-radius:999px;padding:6px 12px;font-weight:bold;color:#b4531a;}
+.streak-pill.hot{background:#ffe0b0;}
+.bakery-header{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 12px 4px;}
 .bakery-header h2{margin:0 0 6px;}.bakery-header p{margin:0;}
 .frog{width:100px;height:100px;flex:0 0 100px;position:relative;}
+.frog.hop{animation:froghop .6s ease;}
+@keyframes froghop{0%,100%{transform:translateY(0)}30%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(0) scale(1.05,.95)}}
 .head{width:90px;height:82px;background:var(--green);border-radius:50%;position:absolute;left:5px;top:10px;}
 .eye{width:27px;height:27px;background:white;border-radius:50%;position:absolute;top:-7px;}
 .left{left:15px;}.right{right:15px;}.pupil{width:11px;height:11px;background:black;border-radius:50%;margin:8px;}
 .cheek{width:12px;height:8px;background:pink;border-radius:50%;position:absolute;bottom:28px;}.cheek1{left:12px;}.cheek2{right:12px;}
 .smile{width:32px;height:16px;border-bottom:3px solid black;border-radius:0 0 50px 50px;position:absolute;bottom:14px;left:29px;}
-.workflow{display:flex;align-items:stretch;gap:14px;max-width:1800px;margin:12px auto 28px;padding:0 16px 14px;overflow-x:auto;scroll-snap-type:x proximity;}
-.station{flex:1 0 270px;min-width:270px;padding:16px;background:rgba(255,255,255,.95);border-radius:20px;box-shadow:0 4px 12px #0002;scroll-snap-align:start;}
+.counter{max-width:900px;margin:6px auto 4px;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.customer-card{grid-column:1 / -1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 4px 12px #0002;position:relative;overflow:hidden;text-align:left;}
+.customer-face{font-size:54px;line-height:1;flex:0 0 auto;display:inline-block;}
+.customer-face.arrive{animation:arrive .6s ease;}
+@keyframes arrive{from{transform:translateX(-60px);opacity:0}to{transform:translateX(0);opacity:1}}
+.customer-face.happy{animation:happyhop .7s ease 2;}
+@keyframes happyhop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-18px) scale(1.1)}}
+.customer-face.sad{animation:sadwobble .8s ease;}
+@keyframes sadwobble{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.bubble{flex:1;background:#fff3fa;border:3px solid #ffc4e0;border-radius:16px;padding:8px 10px;min-width:0;}
+.bubble .who{font-weight:bold;color:#995274;margin:0 0 4px;font-size:.95rem;}
+.bubble .mood{float:right;font-size:1.3rem;}
+.wants{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 6px;}
+.want{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #f2c9dc;border-radius:999px;padding:3px 9px;font-size:.88rem;font-weight:bold;}
+.want.done{border-color:#5cc46a;background:#e8fbe9;}
+.want.done::after{content:" ✓";color:#2e8b3e;}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0003;vertical-align:middle;}
+.patience{height:12px;border-radius:8px;background:#f1e3ea;overflow:hidden;}
+.patience-fill{height:100%;width:100%;background:linear-gradient(90deg,#7edc8a,#4cbf63);transition:width .5s linear,background .5s;}
+.patience-fill.mid{background:linear-gradient(90deg,#ffd36b,#ffb347);}
+.patience-fill.low{background:linear-gradient(90deg,#ff9a8b,#ff6b6b);}
+.patience-label{font-size:.78rem;margin:3px 0 0;color:#7a5a68;}
+.day-card,.goal-card{background:#fff;border-radius:16px;padding:8px 10px;box-shadow:0 3px 10px #0002;font-size:.9rem;}
+.day-card strong,.goal-card strong{color:#995274;}
+.day-dots{display:flex;justify-content:center;gap:5px;margin-top:5px;}
+.day-dot{width:26px;height:26px;border-radius:50%;background:#f4e6ee;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #e8c9d8;}
+.day-dot.now{border-color:var(--pink-dark);background:#ffe0ef;}
+.goal-bar{height:10px;border-radius:6px;background:#f1e3ea;overflow:hidden;margin-top:5px;}
+.goal-fill{height:100%;width:0;background:linear-gradient(90deg,#ffb3d9,var(--pink-dark));transition:width .4s;}
+.goal-card.done{background:#e9fbe9;}
+.station-tabs{display:none;gap:6px;justify-content:center;padding:6px 10px 0;flex-wrap:wrap;}
+.station-tabs button{min-width:44px;min-height:44px;padding:6px 10px;background:#fff;border:2px solid #f2c9dc;font-size:.85rem;}
+.station-tabs button.active{background:var(--pink);color:#fff;border-color:var(--pink-dark);}
+.workflow{display:flex;align-items:stretch;gap:14px;max-width:1800px;margin:12px auto 28px;padding:0 16px 14px;overflow-x:auto;scroll-snap-type:x proximity;align-items:flex-start;}
+.station{flex:1 0 270px;min-width:270px;padding:16px;background:rgba(255,255,255,.95);border-radius:20px;box-shadow:0 4px 12px #0002;scroll-snap-align:start;position:relative;}
 .station h2{margin-top:4px;}.station-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 24px;color:var(--pink-dark);font-size:30px;font-weight:bold;}
-button{padding:10px 13px;margin:4px;border:0;border-radius:12px;cursor:pointer;font-weight:bold;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease;}
-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 3px 8px #0002;}button:disabled{opacity:.55;cursor:not-allowed;}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+.next-btn{background:#ffe0ef;border:2px solid var(--pink-dark)!important;display:none;}
+button{padding:10px 13px;margin:4px;border:0;border-radius:12px;cursor:pointer;font-weight:bold;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease;font-family:inherit;font-size:1rem;}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 3px 8px #0002;}button:active:not(:disabled){transform:scale(.96);}button:disabled{opacity:.55;cursor:not-allowed;}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
 .status{min-height:24px;font-weight:bold;color:#995274;}
 .conveyor{height:30px;position:relative;margin:10px -4px 8px;overflow:hidden;border:4px solid #9a7580;border-radius:16px;background:repeating-linear-gradient(90deg,#d7b6bf 0 18px,#997985 18px 22px);background-size:44px 100%;}
 .conveyor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,#fff8 18px 21px);background-size:44px 100%;}.conveyor.moving{animation:beltscroll .35s linear infinite;}@keyframes beltscroll{to{background-position:44px 0;}}
 .bowl-scene{height:155px;display:flex;align-items:center;justify-content:center;}.mixing-bowl{position:relative;width:180px;height:118px;margin-top:12px;}
 .bowl-rim{position:absolute;z-index:2;left:8px;top:8px;width:164px;height:35px;border:7px solid #a56d85;border-radius:50%;background:#ffe5ef;}
 .bowl-body{position:absolute;left:15px;top:23px;width:150px;height:85px;overflow:hidden;border:7px solid #a56d85;border-top:0;border-radius:0 0 75px 75px;background:linear-gradient(90deg,#f5c8da,#ffeaf2 50%,#eeb6cc);}
-.batter{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#fff0b8,#e8bd6b);border-radius:50% 50% 45% 45%;transition:height .25s ease;}.mixing-bowl.mixed .batter{height:66%;}
+.batter{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--batter,linear-gradient(#fff0b8,#e8bd6b));border-radius:50% 50% 45% 45%;transition:height .25s ease;}.mixing-bowl.mixed .batter{height:66%;}
+.mixing-bowl.has-stuff:not(.mixed) .batter{height:22%;}
+.drop{position:absolute;z-index:4;font-size:24px;left:78px;top:-30px;animation:dropin .6s ease forwards;pointer-events:none;}
+@keyframes dropin{0%{transform:translateY(-10px) scale(.6);opacity:0}40%{opacity:1}100%{transform:translateY(70px) scale(1);opacity:0}}
 .spoon{position:absolute;z-index:3;left:82px;top:-1px;width:13px;height:84px;border-radius:9px;background:linear-gradient(90deg,#c8d0d5,#fff,#a9b5be);transform:rotate(25deg);transform-origin:50% 85%;}.spoon::before{content:"";position:absolute;top:-12px;left:-5px;width:23px;height:30px;border-radius:50%;background:linear-gradient(90deg,#aebac2,#fff,#aebac2);}.mixing-bowl.stirring .spoon{animation:stir .5s ease-in-out;}@keyframes stir{0%,100%{transform:rotate(25deg)}50%{transform:rotate(-25deg)}}
+.flavor-options{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px;}
+.flavor-button{background:#fff7e6;border:2px solid transparent;min-width:84px;}
+.flavor-button.selected{border-color:#d98a2b;background:#ffedc9;box-shadow:0 0 0 2px #ffe0a8;}
+.flavor-button.locked{background:#eee;color:#888;}
+.flavor-icon{display:block;font-size:22px;}
 .mold-options{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;}.mold-button{min-width:78px;background:#fff0f7;border:2px solid transparent;}.mold-button.selected{border-color:var(--pink-dark);background:#ffe0ef;box-shadow:0 0 0 2px #ffd0e5;}.mold-icon{display:block;font-size:26px;margin-bottom:3px;}
 .oven-stage{position:relative;height:142px;margin:12px 0;overflow:hidden;border:8px solid #7b515c;border-radius:18px;background:linear-gradient(#553b4b,#352a36);}.oven-window{position:absolute;inset:9px;overflow:hidden;border:4px solid #d88b73;border-radius:12px;background:radial-gradient(ellipse at center,#ffcb78 0%,#e97852 48%,#75434b 100%);}.oven-window::before,.oven-window::after{content:"";position:absolute;left:-5%;width:110%;height:8px;border-radius:50%;background:#f6d29a;box-shadow:0 0 6px #fff3;}.oven-window::before{top:29px;}.oven-window::after{bottom:29px;}.oven-label{position:absolute;top:2px;left:0;right:0;z-index:2;color:white;font-size:12px;font-weight:bold;letter-spacing:2px;text-shadow:0 1px 3px #000;}.oven-cake{position:absolute;z-index:1;left:50%;top:50%;width:64px;height:36px;border-radius:50% 50% 8px 8px;background:linear-gradient(#ffe5b1,#d89a5e);box-shadow:inset 0 7px 0 #fff0d4,0 6px 0 #8e593f;transform:translate(-50%,-50%);}.oven-stage.baking .oven-cake{animation:oven-pass 3s ease-in-out both;}@keyframes oven-pass{0%{left:-45px;filter:brightness(.85)}20%,80%{filter:brightness(1.12)}100%{left:calc(100% + 45px);filter:brightness(.95)}}
-#cake{width:300px;height:220px;margin:12px auto 0;position:relative;cursor:crosshair;touch-action:none;}.cake-base{width:220px;height:110px;position:absolute;left:40px;bottom:20px;background:linear-gradient(#e6c08b,#d5a26b,#c48c58);border-radius:50% 50% 15px 15px;box-shadow:0 15px 25px #0004;}.cake-top{width:220px;height:60px;background:white;border-radius:50%;position:absolute;left:40px;top:45px;}#cake.shape-heart .cake-base,#cake.shape-heart .cake-top{clip-path:polygon(50% 96%,8% 57%,0 37%,5% 17%,20% 5%,36% 8%,50% 26%,64% 8%,80% 5%,95% 17%,100% 37%,92% 57%);border-radius:0;}#cake.shape-star .cake-base,#cake.shape-star .cake-top{clip-path:polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%);border-radius:0;}.icing-canvas{position:absolute;inset:0;width:300px;height:220px;pointer-events:none;}.sprinkle{position:absolute;width:8px;height:4px;border-radius:3px;}.topper{position:absolute;font-size:40px;}
-#review{min-height:24px;}.topper-button.selected{outline:3px solid var(--pink-dark);outline-offset:1px;background:#ffe0ef;}
-@media(max-width:600px){.bakery-header{gap:8px;}.workflow{padding-left:12px;padding-right:12px;}.station{flex-basis:260px;min-width:260px;}}
+.oven-stage.baking .oven-window{animation:ovenglow .6s ease-in-out infinite alternate;}
+@keyframes ovenglow{to{filter:brightness(1.25) saturate(1.2);}}
+.steam{position:absolute;z-index:3;bottom:40px;font-size:22px;opacity:0;pointer-events:none;}
+.oven-stage.baking .steam{animation:steam 1.2s ease-out infinite;}
+.oven-stage.baking .steam.s2{animation-delay:.4s;}.oven-stage.baking .steam.s3{animation-delay:.8s;}
+@keyframes steam{0%{opacity:0;transform:translateY(10px) scale(.7)}30%{opacity:.9}100%{opacity:0;transform:translateY(-50px) scale(1.3)}}
+.bake-meter{height:14px;border-radius:8px;background:#f1e3ea;overflow:hidden;margin:6px 20px;}
+.bake-fill{height:100%;width:0;background:linear-gradient(90deg,#ffd36b,#ff8a4c);}
+.oven-stage.baking ~ .bake-meter .bake-fill{animation:bakefill 3s linear forwards;}
+@keyframes bakefill{to{width:100%;}}
+.ding{position:absolute;z-index:4;right:10px;top:8px;font-size:30px;animation:dingpop .6s ease;}
+@keyframes dingpop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1)}}
+#cake{width:300px;height:220px;margin:12px auto 0;position:relative;cursor:crosshair;touch-action:none;}
+.cake-base{width:220px;height:110px;position:absolute;left:40px;bottom:20px;background:var(--cake,linear-gradient(#e6c08b,#d5a26b,#c48c58));border-radius:50% 50% 15px 15px;box-shadow:0 15px 25px #0004;}
+.cake-top{width:220px;height:60px;background:var(--cake-top,#fff);border-radius:50%;position:absolute;left:40px;top:45px;}
+#cake.shape-heart .cake-base,#cake.shape-heart .cake-top{clip-path:polygon(50% 96%,8% 57%,0 37%,5% 17%,20% 5%,36% 8%,50% 26%,64% 8%,80% 5%,95% 17%,100% 37%,92% 57%);border-radius:0;}
+#cake.shape-star .cake-base,#cake.shape-star .cake-top{clip-path:polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%);border-radius:0;}
+#cake.baked-in{animation:cakein .5s ease;}
+@keyframes cakein{from{transform:translateX(-40px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.icing-canvas{position:absolute;inset:0;width:300px;height:220px;pointer-events:none;}
+.sprinkle{position:absolute;width:8px;height:4px;border-radius:3px;animation:sprinklepop .35s ease;}
+@keyframes sprinklepop{from{transform:translateY(-30px) scale(.3);opacity:0}}
+.topper{position:absolute;font-size:40px;animation:topperdrop .45s cubic-bezier(.3,1.6,.6,1);cursor:grab;touch-action:none;}
+@keyframes topperdrop{from{transform:translateY(-60px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.candle{position:absolute;font-size:26px;animation:topperdrop .4s ease;pointer-events:none;}
+#review{min-height:24px;}
+.topper-button.selected,.toggle-button.on{outline:3px solid var(--pink-dark);outline-offset:1px;background:#ffe0ef;}
+.decorate-tools{display:flex;flex-wrap:wrap;justify-content:center;}
+.result-card{margin-top:10px;padding:10px;border-radius:16px;background:#fff3fa;border:3px solid #ffc4e0;}
+.result-card .stars{font-size:30px;letter-spacing:2px;}
+.result-card .stars span{display:inline-block;opacity:0;transform:scale(.2);}
+.result-card .stars span.pop{animation:starpop .4s cubic-bezier(.3,1.8,.6,1) forwards;}
+@keyframes starpop{to{opacity:1;transform:scale(1) rotate(360deg);}}
+.result-card .cust{font-size:44px;display:inline-block;}
+.result-card p{margin:6px 0;}
+.reward-line{font-weight:bold;color:#287747;}
+.coin-pop{display:inline-block;animation:coinpop .8s ease;}
+@keyframes coinpop{0%{transform:translateY(10px) scale(.4);opacity:0}60%{transform:translateY(-6px) scale(1.2)}100%{transform:none;opacity:1}}
+.next-customer{background:var(--pink);color:#fff;font-size:1.05rem;padding:12px 18px;}
+.overlay{position:fixed;inset:0;z-index:50;background:#573e4a99;display:flex;align-items:center;justify-content:center;padding:16px;}
+.summary-card{background:#fff;border-radius:24px;padding:20px;max-width:380px;width:100%;box-shadow:0 10px 30px #0004;animation:cardin .4s cubic-bezier(.3,1.5,.6,1);}
+@keyframes cardin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.summary-card h2{margin-top:0;}
+.summary-card ul{list-style:none;padding:0;margin:8px 0;text-align:left;display:inline-block;}
+.summary-card li{margin:5px 0;font-size:1.05rem;}
+.unlock-banner{background:#fff4cc;border:3px dashed #e0a93a;border-radius:14px;padding:8px;margin:10px 0;font-weight:bold;}
+.summary-card button{background:var(--pink);color:#fff;font-size:1.05rem;padding:12px 18px;}
+#confettiLayer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;}
+.confetti{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;background:#573e4a;color:#fff;padding:10px 16px;border-radius:14px;font-weight:bold;box-shadow:0 4px 14px #0004;max-width:92vw;animation:cardin .3s ease;}
+.float-coin{position:fixed;z-index:65;font-weight:bold;color:#287747;font-size:1.2rem;pointer-events:none;animation:floatup 1.4s ease forwards;text-shadow:0 1px 0 #fff;}
+@keyframes floatup{to{transform:translateY(-70px);opacity:0;}}
+@media(max-width:760px){
+  .bakery-header{gap:8px;padding-top:4px;}
+  .frog{width:70px;height:70px;flex-basis:70px;}
+  .frog .head{transform:scale(.7);transform-origin:top left;left:12px;}
+  .bakery-header h2{font-size:1.15rem;}
+  .workflow{padding-left:12px;padding-right:12px;scroll-snap-type:x mandatory;margin-top:8px;}
+  .station{flex-basis:calc(100vw - 24px);min-width:calc(100vw - 24px);}
+  .station-arrow{display:none;}
+  .station-tabs{display:flex;}
+  .next-btn{display:inline-block;}
+  h1{padding:12px;font-size:1.6rem;}
+  #cake{width:min(300px,calc(100vw - 60px));height:auto;aspect-ratio:300/220;}
+  .icing-canvas{width:100%;height:100%;}
+  .customer-face{font-size:44px;}
+}
+@media(max-width:380px){.counter{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
 </style>
-</head>
 <body>
 <h1>Katie's Cakes Bakery</h1>
 <section id="accountScreen" class="account-card">
@@ -60,40 +172,76 @@ button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 3px 8px #000
     <p class="account-note"><strong>About saving:</strong> Profiles and progress are saved only in this browser on this device. This is a simple game profile, not a secure online account; don't use a real password or sensitive personal information. The dollars are pretend in-game rewards and cannot be withdrawn or redeemed.</p>
 </section>
 <div id="gameApp" hidden>
-    <div class="player-bar"><p>Player: <span id="playerLabel"></span></p><p class="money">Bakery dollars: $<span id="balance">0.00</span></p><p>Five-star cakes: <span id="starCount">0</span></p><button type="button" onclick="switchPlayer()">Switch player</button></div>
+    <div class="player-bar"><p>Player: <span id="playerLabel"></span></p><p class="money">Bakery dollars: $<span id="balance">0.00</span></p><p>Five-star cakes: <span id="starCount">0</span></p><p class="streak-pill" id="streakPill">🔥 Streak: 0</p><button type="button" id="soundButton" onclick="toggleSound()" aria-pressed="false">🔊 Sound on</button><button type="button" onclick="switchPlayer()">Switch player</button></div>
     <header class="bakery-header">
-        <div class="frog" aria-hidden="true"><div class="head"><div class="eye left"><div class="pupil"></div></div><div class="eye right"><div class="pupil"></div></div><div class="cheek cheek1"></div><div class="cheek cheek2"></div><div class="smile"></div></div></div>
+        <div class="frog" id="katieFrog" aria-hidden="true"><div class="head"><div class="eye left"><div class="pupil"></div></div><div class="eye right"><div class="pupil"></div></div><div class="cheek cheek1"></div><div class="cheek cheek2"></div><div class="smile"></div></div></div>
         <div><h2>Katie the Frog Baker</h2><p id="order" aria-live="polite"></p></div>
     </header>
-    <main class="workflow" aria-label="Bakery conveyor workflow">
-        <section class="station"><h2>1. Gather &amp; mix</h2>
+    <section class="counter" aria-label="Customer counter">
+        <div class="customer-card">
+            <div class="customer-face arrive" id="customerFace" aria-hidden="true">🐰</div>
+            <div class="bubble">
+                <p class="who"><span id="customerName">Lily</span>'s order: <span class="mood" id="customerMood" aria-hidden="true">🙂</span></p>
+                <div class="wants" id="wantsList"></div>
+                <div class="patience" role="progressbar" aria-label="Customer patience" aria-valuemin="0" aria-valuemax="100" id="patienceBar"><div class="patience-fill" id="patienceFill"></div></div>
+                <p class="patience-label" id="patienceLabel">Serve quickly for a speed bonus!</p>
+            </div>
+        </div>
+        <div class="day-card"><strong>📅 Day <span id="dayLabel">1</span></strong><br>Customer <span id="custLabel">1</span> of 5<div class="day-dots" id="dayDots" aria-hidden="true"></div></div>
+        <div class="goal-card" id="goalCard"><strong>🎯 Today's goal</strong><br><span id="goalText">Make 3 perfect cakes</span><div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div></div>
+    </section>
+    <nav class="station-tabs" id="stationTabs" aria-label="Bakery stations"></nav>
+    <main class="workflow" id="workflow" aria-label="Bakery conveyor workflow">
+        <section class="station" data-step="1"><h2>1. Gather &amp; mix</h2>
             <button onclick="collectIngredient('Flour')">Flour</button><button onclick="collectIngredient('Eggs')">Eggs</button><button onclick="collectIngredient('Milk')">Milk</button>
             <p id="ingredients" aria-live="polite">Ingredients: None</p>
-            <div class="bowl-scene" aria-label="Mixing bowl with a spoon"><div class="mixing-bowl" id="mixingBowl"><div class="bowl-rim"></div><div class="bowl-body"><div class="batter"></div></div><div class="spoon"></div></div></div>
+            <h3>Cake flavour</h3>
+            <div class="flavor-options" id="flavorOptions"></div>
+            <p id="flavorText" class="status" aria-live="polite">Flavour: Vanilla</p>
+            <div class="bowl-scene" aria-label="Mixing bowl with a spoon"><div class="mixing-bowl" id="mixingBowl"><div class="bowl-rim"></div><div class="bowl-body"><div class="batter" id="batterFill"></div></div><div class="spoon"></div></div></div>
             <button id="stirButton" onclick="stirBatter()">Stir batter (0/3)</button><p id="mixText" class="status" aria-live="polite">Add all ingredients, then stir until mixed.</p>
-            <div class="conveyor" aria-hidden="true"></div><small>Mix it well, then move along →</small>
+            <div class="conveyor" aria-hidden="true"></div><button class="next-btn" type="button" onclick="goToStation(1)">Next: mould ➜</button> <small>Mix it well, then move along →</small>
         </section>
         <div class="station-arrow" aria-hidden="true">➜</div>
-        <section class="station"><h2>2. Choose a mould</h2><p>Pick the mould the customer requested, then pour in the batter.</p>
+        <section class="station" data-step="2"><h2>2. Choose a mould</h2><p>Pick the mould the customer requested, then pour in the batter.</p>
             <div class="mold-options"><button class="mold-button" data-mold="round" onclick="selectMold('round')"><span class="mold-icon">⚪</span>Round</button><button class="mold-button" data-mold="heart" onclick="selectMold('heart')"><span class="mold-icon">💗</span>Heart</button><button class="mold-button" data-mold="star" onclick="selectMold('star')"><span class="mold-icon">⭐</span>Star</button></div>
-            <p id="moldText" class="status" aria-live="polite">Choose a mould after mixing the batter.</p><button id="pourButton" onclick="pourBatter()">Pour batter into mould</button><p id="pourText" aria-live="polite">The mould is ready for batter.</p><div class="conveyor" aria-hidden="true"></div>
+            <p id="moldText" class="status" aria-live="polite">Choose a mould after mixing the batter.</p><button id="pourButton" onclick="pourBatter()">Pour batter into mould</button><p id="pourText" aria-live="polite">The mould is ready for batter.</p><div class="conveyor" aria-hidden="true"></div><button class="next-btn" type="button" onclick="goToStation(2)">Next: oven ➜</button>
         </section>
         <div class="station-arrow" aria-hidden="true">➜</div>
-        <section class="station"><h2>3. Bake in the oven</h2><div class="oven-stage" id="ovenStage" role="img" aria-label="Bakery oven with a cake moving through"><span class="oven-label">HOT OVEN</span><div class="oven-window"><div class="oven-cake"></div></div></div>
-            <button id="bakeButton" onclick="bakeCake()">Send cake through oven</button><p id="bakeText" class="status" aria-live="polite">Pour batter into a mould first.</p><div class="conveyor" id="ovenBelt" aria-hidden="true"></div>
+        <section class="station" data-step="3"><h2>3. Bake in the oven</h2><div class="oven-stage" id="ovenStage" role="img" aria-label="Bakery oven with a cake moving through"><span class="oven-label">HOT OVEN</span><div class="oven-window"><div class="oven-cake" id="ovenCake"></div><span class="steam" style="left:30%">💨</span><span class="steam s2" style="left:50%">💨</span><span class="steam s3" style="left:68%">💨</span></div></div><div class="bake-meter" aria-hidden="true"><div class="bake-fill"></div></div>
+            <button id="bakeButton" onclick="bakeCake()">Send cake through oven</button><p id="bakeText" class="status" aria-live="polite">Pour batter into a mould first.</p><div class="conveyor" id="ovenBelt" aria-hidden="true"></div><button class="next-btn" type="button" onclick="goToStation(3)">Next: decorate ➜</button>
         </section>
         <div class="station-arrow" aria-hidden="true">➜</div>
-        <section class="station"><h2>4. Decorate</h2><p>Choose the customer's cream colour and requested fondant toppings.</p>
+        <section class="station" data-step="4"><h2>4. Decorate</h2><p>Choose the customer's cream colour and requested fondant toppings.</p>
             <div><button onclick="setColour('pink')" style="background:pink">Pink cream</button><button onclick="setColour('aqua')" style="background:aqua">Aqua cream</button><button onclick="setColour('yellow')" style="background:yellow">Yellow cream</button><button onclick="setColour('purple')" style="background:purple;color:white">Purple cream</button><button onclick="setColour('green')" style="background:green;color:white">Green cream</button></div>
             <p id="colourText" class="status" aria-live="polite">Selected cream: pink</p><h3>Fondant toppings</h3>
-            <button class="topper-button" onclick="addTopper('🎂',this)">🎂 Birthday</button><button class="topper-button" onclick="addTopper('🐸',this)">🐸 Frog</button><button class="topper-button" onclick="addTopper('🌸',this)">🌸 Flower</button><button class="topper-button" onclick="addTopper('⭐',this)">⭐ Star</button>
-            <button onclick="addSprinkles()">Add sprinkles</button><p>Click and drag across the cake to spread cream.</p>
-            <div id="cake" aria-label="Cake decorating area"><div class="cake-top"></div><div class="cake-base"></div><canvas id="icingCanvas" class="icing-canvas" width="300" height="220" aria-label="Cake icing"></canvas></div><div class="conveyor" aria-hidden="true"></div>
+            <div class="decorate-tools"><button class="topper-button" onclick="addTopper('🎂',this)">🎂 Birthday</button><button class="topper-button" onclick="addTopper('🐸',this)">🐸 Frog</button><button class="topper-button" onclick="addTopper('🌸',this)">🌸 Flower</button><button class="topper-button" onclick="addTopper('⭐',this)">⭐ Star</button></div>
+            <div class="decorate-tools"><button onclick="addSprinkles()">🌈 Add sprinkles</button><button class="toggle-button" id="candleButton" onclick="toggleCandles()">🕯️ Candles</button><button onclick="clearDecorations()">🧽 Clear decorations</button></div>
+            <p>Drag across the cake to spread cream. Drag toppers to move them!</p>
+            <div id="cake" aria-label="Cake decorating area"><div class="cake-top"></div><div class="cake-base"></div><canvas id="icingCanvas" class="icing-canvas" width="300" height="220" aria-label="Cake icing"></canvas></div><div class="conveyor" aria-hidden="true"></div><button class="next-btn" type="button" onclick="goToStation(4)">Next: pack ➜</button>
         </section>
         <div class="station-arrow" aria-hidden="true">➜</div>
-        <section class="station"><h2>5. Pack &amp; deliver</h2><p>Finish the customer's cake and send it out!</p><button onclick="packCake()">Pack cake</button><p id="review" aria-live="polite">Waiting for cake...</p><div class="conveyor" aria-hidden="true"></div><small>Fresh from Katie's bakery 🐸</small></section>
+        <section class="station" data-step="5"><h2>5. Pack &amp; deliver</h2><p>Finish the customer's cake and send it out!</p><button id="packButton" onclick="packCake()">Pack cake</button><p id="review" aria-live="polite">Waiting for cake...</p>
+            <div class="result-card" id="resultCard" hidden>
+                <div class="cust" id="resultFace" aria-hidden="true">🐰</div>
+                <div class="stars" id="resultStars" aria-hidden="true"></div>
+                <p id="resultText"></p>
+                <p class="reward-line" id="resultReward"></p>
+                <button class="next-customer" id="nextCustomerButton" type="button" onclick="nextCustomer()">Next customer ➜</button>
+            </div>
+            <div class="conveyor" aria-hidden="true"></div><small>Fresh from Katie's bakery 🐸</small></section>
     </main>
 </div>
+<div class="overlay" id="dayOverlay" hidden>
+    <div class="summary-card" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+        <h2 id="summaryTitle">🌙 Day 1 is done!</h2>
+        <div id="summaryStars" style="font-size:26px"></div>
+        <ul id="summaryList"></ul>
+        <div class="unlock-banner" id="unlockBanner" hidden></div>
+        <button type="button" id="nextDayButton" onclick="startNextDay()">Open the bakery for Day <span id="nextDayNum">2</span> ☀️</button>
+    </div>
+</div>
+<div id="confettiLayer" aria-hidden="true"></div>
 <script>
 const STORAGE_KEY="katiesCakesProfilesV1";
 let profiles=readProfiles();
@@ -102,37 +250,299 @@ let ingredients=[],stirCount=0,batterMixed=false,selectedMold="",batterPoured=fa
 let chosenColour="pink",lastPaintedColour="",selectedToppings=[];
 const colours=["pink","aqua","yellow","purple","green"],molds=["round","heart","star"],toppingOptions=["🎂","🐸","🌸","⭐"];
 let wantedColour="",wantedMold="",wantedToppings=[];
-function readProfiles(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");}catch{return {};}}
+// New gameplay state
+const FLAVOURS=[
+ {id:"vanilla",name:"Vanilla",icon:"🍰",unlockDay:1,batter:"linear-gradient(#fff0b8,#e8bd6b)",cake:"linear-gradient(#e6c08b,#d5a26b,#c48c58)",top:"#fff"},
+ {id:"chocolate",name:"Chocolate",icon:"🍫",unlockDay:2,batter:"linear-gradient(#9a6240,#6b3e24)",cake:"linear-gradient(#8a5536,#6d4028,#55301d)",top:"#7a4a2e"},
+ {id:"strawberry",name:"Strawberry",icon:"🍓",unlockDay:3,batter:"linear-gradient(#ffc1d6,#ff8fb3)",cake:"linear-gradient(#f7a8c2,#ea87a8,#d96f93)",top:"#ffd3e2"},
+ {id:"lemon",name:"Lemon",icon:"🍋",unlockDay:4,batter:"linear-gradient(#fff6a8,#f2dc55)",cake:"linear-gradient(#f6e58a,#e8d060,#d4b840)",top:"#fffad1"},
+ {id:"rainbow",name:"Rainbow",icon:"🌈",unlockDay:5,batter:"linear-gradient(90deg,#ff9aa2,#ffdac1,#ffffb5,#b5ead7,#c7ceea)",cake:"linear-gradient(90deg,#ff9aa2,#ffdac1 25%,#d4f5b0 50%,#a8e6e0 75%,#c7ceea)",top:"#fff"}
+];
+const CUSTOMERS=[
+ {name:"Lily",face:"🐰"},{name:"Benny",face:"🐻"},{name:"Pip",face:"🐧"},{name:"Mochi",face:"🐱"},{name:"Ollie",face:"🦉"},
+ {name:"Daisy",face:"🐶"},{name:"Sunny",face:"🐥"},{name:"Tilly",face:"🐢"},{name:"Finn",face:"🦊"},{name:"Poppy",face:"🐼"},
+ {name:"Hoppy",face:"🐸"},{name:"Coco",face:"🐨"},{name:"Ruby",face:"🦄"},{name:"Ziggy",face:"🐹"}
+];
+const CUSTOMERS_PER_DAY=5,GOAL_PERFECT=3,GOAL_BONUS=3;
+let selectedFlavour="vanilla",hasSprinkles=false,hasCandles=false;
+let wantedFlavour="vanilla",wantedSprinkles=null,wantedCandles=null,currentCustomer=CUSTOMERS[0];
+let orderActive=false,orderStart=0,patienceTimer=null,patienceLeft=1,awaitingNext=false,lastDayCustomer=false;
+let bakeTimer=null;
+function readProfiles(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch{return {};}}
 function saveProfiles(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(profiles));}catch{document.getElementById("profileMessage").textContent="This browser could not save progress. Check storage settings.";}}
 function persistCurrent(){if(!currentPlayerKey||!profiles[currentPlayerKey])return;saveProfiles();updatePlayerStats();}
-function updatePlayerStats(){const player=profiles[currentPlayerKey];if(!player)return;document.getElementById("playerLabel").textContent=player.name;document.getElementById("balance").textContent=Number(player.balance||0).toFixed(2);document.getElementById("starCount").textContent=player.fiveStarCakes||0;}
+function player(){return profiles[currentPlayerKey];}
+function updatePlayerStats(){const p=player();if(!p)return;document.getElementById("playerLabel").textContent=p.name;document.getElementById("balance").textContent=Number(p.balance||0).toFixed(2);document.getElementById("starCount").textContent=p.fiveStarCakes||0;const pill=document.getElementById("streakPill");const best=Math.floor(Number(p.bestStreak)||0);pill.textContent="🔥 Streak: "+(Math.floor(Number(p.streak)||0))+(best>1?" (best "+best+")":"");pill.classList.toggle("hot",(p.streak||0)>=3);updateSoundButton();}
+function dayNumber(){const p=player();return Math.max(1,Math.floor(Number(p&&p.bakeryDay)||1));}
+function patienceSeconds(){return Math.max(45,90-(dayNumber()-1)*8);}
+function unlockedFlavours(){const d=dayNumber();return FLAVOURS.filter(f=>f.unlockDay<=d);}
+function dayResults(){const p=player();return p&&Array.isArray(p.dayResults)?p.dayResults:[];}
 document.getElementById("profileForm").addEventListener("submit",event=>{
     event.preventDefault();
+    unlockAudio();
+    profiles=readProfiles();
     const name=document.getElementById("playerName").value.trim().replace(/\s+/g," ");
     if(name.length<2){document.getElementById("profileMessage").textContent="Please enter a name with at least two characters.";return;}
     const key=name.toLocaleLowerCase();
-    if(!profiles[key])profiles[key]={name,balance:0,fiveStarCakes:0};
+    if(!profiles[key]||typeof profiles[key]!=="object")profiles[key]={name,balance:0,fiveStarCakes:0};
     currentPlayerKey=key;saveProfiles();updatePlayerStats();
     document.getElementById("accountScreen").hidden=true;document.getElementById("gameApp").hidden=false;
-    if(!wantedColour)newOrder();
+    resetGame();awaitingNext=false;hideResult();
+    document.getElementById("review").textContent="Waiting for cake...";
+    renderFlavourButtons();
+    if(dayResults().length>=CUSTOMERS_PER_DAY){endDay();}
+    else newOrder();
+    goToStation(0,true);
 });
-function switchPlayer(){persistCurrent();currentPlayerKey="";document.getElementById("gameApp").hidden=true;document.getElementById("accountScreen").hidden=false;document.getElementById("playerName").value="";document.getElementById("playerName").focus();}
-function newOrder(){wantedColour=colours[Math.floor(Math.random()*colours.length)];wantedMold=molds[Math.floor(Math.random()*molds.length)];const shuffled=[...toppingOptions].sort(()=>Math.random()-.5);wantedToppings=shuffled.slice(0,Math.random()<.65?1:2);const moldName=wantedMold[0].toUpperCase()+wantedMold.slice(1);document.getElementById("order").textContent=`Customer order: ${moldName} mould, ${wantedColour} cream, and ${wantedToppings.join(" + ")} fondant topping${wantedToppings.length>1?"s":""}.`;}
-function collectIngredient(item){if(!ingredients.includes(item))ingredients.push(item);document.getElementById("ingredients").textContent="Ingredients: "+ingredients.join(", ");}
-function stirBatter(){if(ingredients.length<3){document.getElementById("mixText").textContent="Add flour, eggs and milk before stirring.";return;}if(batterMixed)return;stirCount++;const bowl=document.getElementById("mixingBowl");bowl.classList.remove("stirring");void bowl.offsetWidth;bowl.classList.add("stirring");document.getElementById("stirButton").textContent=`Stir batter (${stirCount}/3)`;if(stirCount>=3){batterMixed=true;bowl.classList.add("mixed");document.getElementById("stirButton").textContent="Batter mixed!";document.getElementById("stirButton").disabled=true;document.getElementById("mixText").textContent="Lovely, smooth batter is ready for the mould!";}else document.getElementById("mixText").textContent="Keep stirring until smooth…";}
-function selectMold(mold){if(batterPoured)return;selectedMold=mold;document.querySelectorAll(".mold-button").forEach(button=>button.classList.toggle("selected",button.dataset.mold===mold));document.getElementById("moldText").textContent="Selected mould: "+mold+".";}
-function pourBatter(){if(!batterMixed){document.getElementById("pourText").textContent="Mix the batter first by stirring three times.";return;}if(!selectedMold){document.getElementById("pourText").textContent="Choose a mould before pouring.";return;}batterPoured=true;document.getElementById("cake").classList.add("shape-"+selectedMold);document.getElementById("pourButton").disabled=true;document.querySelectorAll(".mold-button").forEach(button=>button.disabled=true);document.getElementById("pourText").textContent=`Batter poured into the ${selectedMold} mould! Ready for the oven.`;document.getElementById("bakeText").textContent="Ready to go through the oven.";}
-function bakeCake(){if(baking||baked)return;if(!batterPoured){document.getElementById("bakeText").textContent="Mix the batter, choose a mould, and pour it in first.";return;}baking=true;const stage=document.getElementById("ovenStage"),belt=document.getElementById("ovenBelt"),button=document.getElementById("bakeButton");stage.classList.remove("baking");void stage.offsetWidth;stage.classList.add("baking");belt.classList.add("moving");button.disabled=true;document.getElementById("bakeText").textContent="Your cake is traveling through the warm oven…";window.setTimeout(()=>{stage.classList.remove("baking");belt.classList.remove("moving");baking=false;baked=true;button.textContent="Cake baked!";document.getElementById("bakeText").textContent="Cake baked perfectly! Decorate it to match the order.";},3000);}
-function setColour(colour){chosenColour=colour;document.getElementById("colourText").textContent="Selected cream: "+colour;}
+function switchPlayer(){persistCurrent();stopPatience();currentPlayerKey="";document.getElementById("dayOverlay").hidden=true;document.getElementById("gameApp").hidden=true;document.getElementById("accountScreen").hidden=false;document.getElementById("playerName").value="";document.getElementById("playerName").focus();}
+
+// ---------- Orders & customers ----------
+function pick(list){return list[Math.floor(Math.random()*list.length)];}
+function newOrder(){
+    const day=dayNumber();
+    wantedColour=pick(colours);wantedMold=pick(molds);
+    const twoChance=day>=3?0.7:day===2?0.45:0.25;
+    const shuffled=[...toppingOptions].sort(()=>Math.random()-.5);wantedToppings=shuffled.slice(0,Math.random()<twoChance?2:1);
+    const flav=unlockedFlavours();
+    wantedFlavour=day>=2&&flav.length>1?pick(flav).id:"vanilla";
+    wantedSprinkles=day>=3?Math.random()<.6:null;
+    wantedCandles=day>=4?Math.random()<.5:null;
+    let customer=pick(CUSTOMERS);while(customer===currentCustomer)customer=pick(CUSTOMERS);
+    currentCustomer=customer;
+    const moldName=wantedMold[0].toUpperCase()+wantedMold.slice(1);
+    const flavourName=FLAVOURS.find(f=>f.id===wantedFlavour).name;
+    const parts=[];if(day>=2)parts.push(flavourName+" cake");parts.push(moldName+" mould",wantedColour+" cream","and "+wantedToppings.join(" + ")+" fondant topping"+(wantedToppings.length>1?"s":""));
+    let text="Customer order: "+parts.join(", ")+".";
+    if(wantedSprinkles===true)text+=" With sprinkles!";else if(wantedSprinkles===false)text+=" No sprinkles, please.";
+    if(wantedCandles===true)text+=" Add candles! 🕯️";
+    document.getElementById("order").textContent=text;
+    renderWants();renderDayCard();
+    const face=document.getElementById("customerFace");face.textContent=customer.face;face.className="customer-face";void face.offsetWidth;face.classList.add("arrive");
+    document.getElementById("customerName").textContent=customer.name;
+    setMood("🙂");
+    startPatience();
+    goToStation(0);
+}
+function setMood(m){document.getElementById("customerMood").textContent=m;}
+function renderWants(){
+    const list=document.getElementById("wantsList");if(!list)return;list.innerHTML="";
+    const add=(label,done,swatch)=>{const s=document.createElement("span");s.className="want"+(done?" done":"");if(swatch){const w=document.createElement("span");w.className="swatch";w.style.background=swatch;s.appendChild(w);}s.appendChild(document.createTextNode(label));list.appendChild(s);};
+    if(dayNumber()>=2){const f=FLAVOURS.find(x=>x.id===wantedFlavour);add(f.icon+" "+f.name,selectedFlavour===wantedFlavour);}
+    add({round:"⚪ Round",heart:"💗 Heart",star:"⭐ Star"}[wantedMold],selectedMold===wantedMold);
+    add(wantedColour[0].toUpperCase()+wantedColour.slice(1)+" cream",lastPaintedColour===wantedColour,wantedColour);
+    wantedToppings.forEach(t=>add(t+" topping",selectedToppings.includes(t)));
+    const extras=selectedToppings.filter(t=>!wantedToppings.includes(t));
+    extras.forEach(t=>{const s=document.createElement("span");s.className="want";s.style.borderColor="#ff9a8b";s.textContent=t+" not asked for ✗";list.appendChild(s);});
+    if(wantedSprinkles===true)add("🌈 Sprinkles",hasSprinkles);
+    else if(wantedSprinkles===false)add("🚫 No sprinkles",!hasSprinkles);
+    if(wantedCandles===true)add("🕯️ Candles",hasCandles);
+}
+function renderDayCard(){
+    const p=player()||{};const day=dayNumber();
+    document.getElementById("dayLabel").textContent=day;
+    const results=dayResults();const idx=Math.min(CUSTOMERS_PER_DAY,results.length);
+    document.getElementById("custLabel").textContent=Math.min(CUSTOMERS_PER_DAY,idx+(awaitingNext?0:1));
+    const dots=document.getElementById("dayDots");dots.innerHTML="";
+    for(let i=0;i<CUSTOMERS_PER_DAY;i++){const d=document.createElement("span");d.className="day-dot"+(i===idx&&!awaitingNext?" now":"");d.textContent=i<results.length?(results[i]>=5?"⭐":results[i]>=3?"🙂":"😕"):String(i+1);dots.appendChild(d);}
+    const perfect=Math.max(0,Math.floor(Number(p.dayPerfect)||0));
+    document.getElementById("goalText").textContent=p.dayGoalDone?"Done! Bonus $"+GOAL_BONUS+" earned 🎉":"Make "+GOAL_PERFECT+" perfect cakes ("+Math.min(perfect,GOAL_PERFECT)+"/"+GOAL_PERFECT+")";
+    document.getElementById("goalFill").style.width=Math.min(100,perfect/GOAL_PERFECT*100)+"%";
+    document.getElementById("goalCard").classList.toggle("done",!!p.dayGoalDone);
+}
+function startPatience(){
+    stopPatience();orderActive=true;orderStart=Date.now();patienceLeft=1;
+    const total=patienceSeconds()*1000;
+    const tick=()=>{if(!orderActive)return;patienceLeft=Math.max(0,1-(Date.now()-orderStart)/total);const fill=document.getElementById("patienceFill");fill.style.width=(patienceLeft*100)+"%";fill.className="patience-fill"+(patienceLeft<.3?" low":patienceLeft<.6?" mid":"");document.getElementById("patienceBar").setAttribute("aria-valuenow",Math.round(patienceLeft*100));
+        if(patienceLeft<=0){setMood("😐");document.getElementById("patienceLabel").textContent="They waited a while, but still can't wait to taste it!";stopPatience(true);}
+        else if(patienceLeft<.3){setMood("😟");document.getElementById("patienceLabel").textContent="Getting a little hungry…";}
+        else document.getElementById("patienceLabel").textContent=patienceLeft>=.5?"Serve quickly for a speed bonus!":"Still waiting happily…";
+    };
+    tick();patienceTimer=setInterval(tick,500);
+}
+function stopPatience(keep){if(patienceTimer){clearInterval(patienceTimer);patienceTimer=null;}if(!keep)orderActive=false;}
+
+// ---------- Station 1 ----------
+function collectIngredient(item){if(awaitingNext)return;if(!ingredients.includes(item)){ingredients.push(item);dropIntoBowl({Flour:"🌾",Eggs:"🥚",Milk:"🥛"}[item]);sfx("pop");}document.getElementById("ingredients").textContent="Ingredients: "+ingredients.join(", ");if(ingredients.length)document.getElementById("mixingBowl").classList.add("has-stuff");}
+function dropIntoBowl(icon){const bowl=document.getElementById("mixingBowl");const d=document.createElement("span");d.className="drop";d.textContent=icon;bowl.appendChild(d);setTimeout(()=>d.remove(),650);}
+function renderFlavourButtons(){
+    const box=document.getElementById("flavorOptions");box.innerHTML="";
+    FLAVOURS.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="flavor-button";b.dataset.flavour=f.id;const unlocked=f.unlockDay<=dayNumber();
+        b.innerHTML='<span class="flavor-icon">'+(unlocked?f.icon:"🔒")+'</span>'+f.name;
+        if(!unlocked){b.classList.add("locked");b.title="Unlocks on Day "+f.unlockDay;b.setAttribute("aria-label",f.name+" flavour, unlocks on Day "+f.unlockDay);}
+        b.addEventListener("click",()=>{if(!unlocked){showToast("🔒 "+f.name+" unlocks on Day "+f.unlockDay+"!");sfx("nope");return;}selectFlavour(f.id);});
+        box.appendChild(b);});
+    updateFlavourUI();
+}
+function selectFlavour(id){if(awaitingNext)return;if(batterPoured){showToast("The batter is already poured!");return;}selectedFlavour=id;sfx("tap");updateFlavourUI();renderWants();}
+function updateFlavourUI(){const f=FLAVOURS.find(x=>x.id===selectedFlavour)||FLAVOURS[0];document.querySelectorAll(".flavor-button").forEach(b=>b.classList.toggle("selected",b.dataset.flavour===f.id));document.getElementById("flavorText").textContent="Flavour: "+f.name;document.getElementById("batterFill").style.setProperty("--batter",f.batter);cake.style.setProperty("--cake",f.cake);cake.style.setProperty("--cake-top",f.top);document.getElementById("ovenCake").style.background=f.cake;}
+function stirBatter(){if(awaitingNext)return;if(ingredients.length<3){document.getElementById("mixText").textContent="Add flour, eggs and milk before stirring.";return;}if(batterMixed)return;stirCount++;sfx("stir");const bowl=document.getElementById("mixingBowl");bowl.classList.remove("stirring");void bowl.offsetWidth;bowl.classList.add("stirring");document.getElementById("stirButton").textContent="Stir batter ("+stirCount+"/3)";if(stirCount>=3){batterMixed=true;bowl.classList.add("mixed");document.getElementById("stirButton").textContent="Batter mixed!";document.getElementById("stirButton").disabled=true;document.getElementById("mixText").textContent="Lovely, smooth batter is ready for the mould!";sfx("ding",0.3);}else document.getElementById("mixText").textContent="Keep stirring until smooth…";}
+// ---------- Station 2 ----------
+function selectMold(mold){if(batterPoured)return;selectedMold=mold;sfx("tap");document.querySelectorAll(".mold-button").forEach(button=>button.classList.toggle("selected",button.dataset.mold===mold));document.getElementById("moldText").textContent="Selected mould: "+mold+".";renderWants();}
+function pourBatter(){if(awaitingNext)return;if(!batterMixed){document.getElementById("pourText").textContent="Mix the batter first by stirring three times.";return;}if(!selectedMold){document.getElementById("pourText").textContent="Choose a mould before pouring.";return;}batterPoured=true;sfx("pour");document.getElementById("cake").classList.add("shape-"+selectedMold);document.getElementById("pourButton").disabled=true;document.querySelectorAll(".mold-button").forEach(button=>button.disabled=true);document.querySelectorAll(".flavor-button").forEach(b=>b.disabled=true);document.getElementById("pourText").textContent="Batter poured into the "+selectedMold+" mould! Ready for the oven.";document.getElementById("bakeText").textContent="Ready to go through the oven.";}
+// ---------- Station 3 ----------
+function bakeCake(){if(baking||baked||awaitingNext)return;if(!batterPoured){document.getElementById("bakeText").textContent="Mix the batter, choose a mould, and pour it in first.";return;}baking=true;const stage=document.getElementById("ovenStage"),belt=document.getElementById("ovenBelt"),button=document.getElementById("bakeButton");stage.classList.remove("baking");void stage.offsetWidth;stage.classList.add("baking");belt.classList.add("moving");button.disabled=true;document.getElementById("bakeText").textContent="Your cake is traveling through the warm oven…";sfx("oven");
+    bakeTimer=window.setTimeout(()=>{bakeTimer=null;stage.classList.remove("baking");belt.classList.remove("moving");baking=false;baked=true;button.textContent="Cake baked!";document.getElementById("bakeText").textContent="Cake baked perfectly! Decorate it to match the order.";const d=document.createElement("span");d.className="ding";d.textContent="🔔";stage.appendChild(d);setTimeout(()=>d.remove(),1500);sfx("ding");cake.classList.remove("baked-in");void cake.offsetWidth;cake.classList.add("baked-in");},3000);}
+// ---------- Station 4 ----------
+function setColour(colour){chosenColour=colour;document.getElementById("colourText").textContent="Selected cream: "+colour;sfx("tap");}
 const cake=document.getElementById("cake"),icingCanvas=document.getElementById("icingCanvas"),icingContext=icingCanvas.getContext("2d");let isPainting=false,previousPoint=null;
 function getCakePoint(event){const rect=cake.getBoundingClientRect();return{x:(event.clientX-rect.left)*(icingCanvas.width/rect.width),y:(event.clientY-rect.top)*(icingCanvas.height/rect.height)};}
-cake.addEventListener("pointerdown",event=>{if(!baked)return;isPainting=true;cake.setPointerCapture(event.pointerId);previousPoint=getCakePoint(event);icingContext.fillStyle=chosenColour;icingContext.beginPath();icingContext.arc(previousPoint.x,previousPoint.y,13,0,Math.PI*2);icingContext.fill();lastPaintedColour=chosenColour;});
+cake.addEventListener("pointerdown",event=>{if(event.target.closest(".topper"))return;if(!baked||awaitingNext)return;isPainting=true;try{cake.setPointerCapture(event.pointerId);}catch{}previousPoint=getCakePoint(event);icingContext.fillStyle=chosenColour;icingContext.beginPath();icingContext.arc(previousPoint.x,previousPoint.y,13,0,Math.PI*2);icingContext.fill();lastPaintedColour=chosenColour;renderWants();});
 cake.addEventListener("pointermove",event=>{if(!isPainting||!baked)return;const point=getCakePoint(event);icingContext.beginPath();icingContext.moveTo(previousPoint.x,previousPoint.y);icingContext.lineTo(point.x,point.y);icingContext.strokeStyle=chosenColour;icingContext.lineWidth=26;icingContext.lineCap="round";icingContext.lineJoin="round";icingContext.stroke();previousPoint=point;lastPaintedColour=chosenColour;});
-function stopPainting(){isPainting=false;previousPoint=null;}cake.addEventListener("pointerup",stopPainting);cake.addEventListener("pointercancel",stopPainting);cake.addEventListener("lostpointercapture",stopPainting);
-function addSprinkles(){if(!baked)return;const colors=["red","yellow","blue","green","purple","pink"];for(let i=0;i<35;i++){const sprinkle=document.createElement("div");sprinkle.className="sprinkle";sprinkle.style.left=(Math.random()*220+40)+"px";sprinkle.style.top=(Math.random()*90+45)+"px";sprinkle.style.background=colors[Math.floor(Math.random()*colors.length)];sprinkle.style.transform="rotate("+(Math.random()*180)+"deg)";cake.appendChild(sprinkle);}}
-function addTopper(icon,button){if(!baked)return;const existing=cake.querySelector(`[data-topping="${icon}"]`);if(existing){existing.remove();selectedToppings=selectedToppings.filter(item=>item!==icon);button.classList.remove("selected");return;}selectedToppings.push(icon);button.classList.add("selected");const topper=document.createElement("div");topper.className="topper";topper.dataset.topping=icon;topper.textContent=icon;const index=selectedToppings.length-1;topper.style.left=(75+index*48)+"px";topper.style.top="70px";cake.appendChild(topper);}
-function resetGame(){ingredients=[];stirCount=0;batterMixed=false;selectedMold="";batterPoured=false;baked=false;baking=false;chosenColour="pink";lastPaintedColour="";selectedToppings=[];icingContext.clearRect(0,0,icingCanvas.width,icingCanvas.height);document.getElementById("ingredients").textContent="Ingredients: None";document.getElementById("mixText").textContent="Add all ingredients, then stir until mixed.";document.getElementById("stirButton").textContent="Stir batter (0/3)";document.getElementById("stirButton").disabled=false;document.getElementById("mixingBowl").classList.remove("mixed","stirring");document.getElementById("moldText").textContent="Choose a mould after mixing the batter.";document.getElementById("pourText").textContent="The mould is ready for batter.";document.getElementById("pourButton").disabled=false;document.querySelectorAll(".mold-button").forEach(button=>{button.disabled=false;button.classList.remove("selected");});cake.classList.remove("shape-round","shape-heart","shape-star");document.getElementById("bakeText").textContent="Pour batter into a mould first.";document.getElementById("bakeButton").disabled=false;document.getElementById("bakeButton").textContent="Send cake through oven";document.getElementById("ovenStage").classList.remove("baking");document.getElementById("ovenBelt").classList.remove("moving");document.getElementById("colourText").textContent="Selected cream: pink";document.querySelectorAll(".topper-button").forEach(button=>button.classList.remove("selected"));document.querySelectorAll("#cake .sprinkle, #cake .topper").forEach(el=>el.remove());}
-function packCake(){if(!baked){document.getElementById("review").textContent="Bake the cake before packing it.";return;}const wantedSorted=[...wantedToppings].sort().join("");const selectedSorted=[...selectedToppings].sort().join("");const perfect=selectedMold===wantedMold&&lastPaintedColour===wantedColour&&selectedSorted===wantedSorted;if(perfect){profiles[currentPlayerKey].balance=Number(profiles[currentPlayerKey].balance||0)+2;profiles[currentPlayerKey].fiveStarCakes=(profiles[currentPlayerKey].fiveStarCakes||0)+1;document.getElementById("review").textContent="⭐⭐⭐⭐⭐ Perfect order! You earned $2 in bakery dollars!";persistCurrent();const bankName=profiles[currentPlayerKey].name;sendToBank(bankName,"katies-cakes",2).then(pl=>{if(pl&&profiles[currentPlayerKey]&&profiles[currentPlayerKey].name===bankName){const review=document.getElementById("review");if(review.textContent.startsWith("⭐⭐⭐⭐⭐ Perfect order!"))review.textContent="⭐⭐⭐⭐⭐ Perfect order! You earned $2 in bakery dollars! 🪙 +2 added to your Frogtastic bank."}});}else{document.getElementById("review").textContent="⭐⭐⭐ Nice cake! Check the next customer's mould, cream colour, and fondant topping request carefully.";}resetGame();newOrder();}
+function stopPainting(){if(isPainting)renderWants();isPainting=false;previousPoint=null;}cake.addEventListener("pointerup",stopPainting);cake.addEventListener("pointercancel",stopPainting);cake.addEventListener("lostpointercapture",stopPainting);
+function addSprinkles(){if(!baked||awaitingNext)return;hasSprinkles=true;sfx("sprinkle");const colors=["red","yellow","blue","green","purple","pink"];for(let i=0;i<35;i++){const sprinkle=document.createElement("div");sprinkle.className="sprinkle";sprinkle.style.left=(Math.random()*220+40)+"px";sprinkle.style.top=(Math.random()*90+45)+"px";sprinkle.style.background=colors[Math.floor(Math.random()*colors.length)];sprinkle.style.transform="rotate("+(Math.random()*180)+"deg)";sprinkle.style.animationDelay=(Math.random()*.25)+"s";cake.appendChild(sprinkle);}renderWants();}
+function addTopper(icon,button){if(!baked||awaitingNext)return;const existing=[...cake.querySelectorAll(".topper")].find(t=>t.dataset.topping===icon);if(existing){existing.remove();selectedToppings=selectedToppings.filter(item=>item!==icon);button.classList.remove("selected");sfx("tap");renderWants();return;}selectedToppings.push(icon);button.classList.add("selected");sfx("pop");const topper=document.createElement("div");topper.className="topper";topper.dataset.topping=icon;topper.textContent=icon;const index=selectedToppings.length-1;topper.style.left=(75+index*48)+"px";topper.style.top="70px";cake.appendChild(topper);renderWants();}
+function toggleCandles(){if(!baked||awaitingNext)return;hasCandles=!hasCandles;document.querySelectorAll("#cake .candle").forEach(c=>c.remove());document.getElementById("candleButton").classList.toggle("on",hasCandles);if(hasCandles){[95,140,185].forEach((x,i)=>{const c=document.createElement("div");c.className="candle";c.textContent="🕯️";c.style.left=x+"px";c.style.top="22px";c.style.animationDelay=(i*.08)+"s";cake.appendChild(c);});sfx("pop");}else sfx("tap");renderWants();}
+function clearDecorations(){if(!baked||awaitingNext)return;icingContext.clearRect(0,0,icingCanvas.width,icingCanvas.height);lastPaintedColour="";hasSprinkles=false;hasCandles=false;selectedToppings=[];document.querySelectorAll("#cake .sprinkle, #cake .topper, #cake .candle").forEach(el=>el.remove());document.querySelectorAll(".topper-button").forEach(b=>b.classList.remove("selected"));document.getElementById("candleButton").classList.remove("on");sfx("tap");renderWants();}
+// Drag toppers around the cake
+let dragTopper=null,dragOffset={x:0,y:0};
+cake.addEventListener("pointerdown",event=>{const t=event.target.closest(".topper");if(!t||!baked||awaitingNext)return;dragTopper=t;const rect=cake.getBoundingClientRect();const scale=icingCanvas.width/rect.width;dragOffset={x:(event.clientX-rect.left)*scale-parseFloat(t.style.left),y:(event.clientY-rect.top)*scale-parseFloat(t.style.top)};try{cake.setPointerCapture(event.pointerId);}catch{}});
+cake.addEventListener("pointermove",event=>{if(!dragTopper)return;const rect=cake.getBoundingClientRect();const scale=icingCanvas.width/rect.width;const x=Math.max(20,Math.min(250,(event.clientX-rect.left)*scale-dragOffset.x));const y=Math.max(0,Math.min(150,(event.clientY-rect.top)*scale-dragOffset.y));dragTopper.style.left=x+"px";dragTopper.style.top=y+"px";});
+function endDrag(){dragTopper=null;}cake.addEventListener("pointerup",endDrag);cake.addEventListener("pointercancel",endDrag);
+
+function resetGame(){if(bakeTimer){clearTimeout(bakeTimer);bakeTimer=null;}ingredients=[];stirCount=0;batterMixed=false;selectedMold="";batterPoured=false;baked=false;baking=false;chosenColour="pink";lastPaintedColour="";selectedToppings=[];hasSprinkles=false;hasCandles=false;selectedFlavour="vanilla";icingContext.clearRect(0,0,icingCanvas.width,icingCanvas.height);document.getElementById("ingredients").textContent="Ingredients: None";document.getElementById("mixText").textContent="Add all ingredients, then stir until mixed.";document.getElementById("stirButton").textContent="Stir batter (0/3)";document.getElementById("stirButton").disabled=false;document.getElementById("mixingBowl").classList.remove("mixed","stirring","has-stuff");document.getElementById("moldText").textContent="Choose a mould after mixing the batter.";document.getElementById("pourText").textContent="The mould is ready for batter.";document.getElementById("pourButton").disabled=false;document.querySelectorAll(".mold-button").forEach(button=>{button.disabled=false;button.classList.remove("selected");});document.querySelectorAll(".flavor-button").forEach(b=>b.disabled=false);cake.classList.remove("shape-round","shape-heart","shape-star","baked-in");document.getElementById("bakeText").textContent="Pour batter into a mould first.";document.getElementById("bakeButton").disabled=false;document.getElementById("bakeButton").textContent="Send cake through oven";document.getElementById("ovenStage").classList.remove("baking");document.getElementById("ovenBelt").classList.remove("moving");document.querySelectorAll("#ovenStage .ding").forEach(d=>d.remove());document.getElementById("colourText").textContent="Selected cream: pink";document.querySelectorAll(".topper-button").forEach(button=>button.classList.remove("selected"));document.getElementById("candleButton").classList.remove("on");document.querySelectorAll("#cake .sprinkle, #cake .topper, #cake .candle").forEach(el=>el.remove());document.getElementById("packButton").disabled=false;updateFlavourUI();}
+function hideResult(){document.getElementById("resultCard").hidden=true;}
+
+// ---------- Station 5: scoring ----------
+function packCake(){
+    if(awaitingNext)return;
+    if(!baked){document.getElementById("review").textContent="Bake the cake before packing it.";return;}
+    const p=player();if(!p)return;
+    const day=dayNumber();
+    const wantedSorted=[...wantedToppings].sort().join("");const selectedSorted=[...selectedToppings].sort().join("");
+    const checks=[selectedMold===wantedMold,lastPaintedColour===wantedColour,selectedSorted===wantedSorted];
+    if(day>=2)checks.push(selectedFlavour===wantedFlavour);
+    if(wantedSprinkles!==null)checks.push(hasSprinkles===wantedSprinkles);
+    if(wantedCandles===true)checks.push(hasCandles);
+    const misses=checks.filter(c=>!c).length;
+    const perfect=misses===0;
+    const stars=perfect?5:misses===1?4:misses===2?3:2;
+    const waitedOut=patienceLeft<=0;
+    stopPatience();
+    let earned=0;const notes=[];
+    p.streak=Math.max(0,Math.floor(Number(p.streak)||0));
+    let streakBonus=false;
+    if(perfect){
+        p.streak++;p.bestStreak=Math.max(Math.floor(Number(p.bestStreak)||0),p.streak);
+        const mult=p.streak>=5?3:p.streak>=3?2:1;
+        earned=2*mult;if(mult>1)notes.push("🔥 x"+mult+" streak");
+        p.fiveStarCakes=(p.fiveStarCakes||0)+1;
+        p.dayPerfect=Math.max(0,Math.floor(Number(p.dayPerfect)||0))+1;
+        sendToBank(p.name,"katies-cakes",2);
+        if(p.streak===3||p.streak===5){sendToBank(p.name,"katies-cakes",2);streakBonus=true;}
+    }else{
+        p.streak=0;
+        earned=stars===4?1:stars===3?0.5:0;
+    }
+    let tip=0;if(!waitedOut&&patienceLeft>=.5&&stars>=3){tip=0.5;notes.push("⚡ speed bonus +$0.50");}
+    earned+=tip;
+    p.balance=Math.round((Number(p.balance||0)+earned)*100)/100;
+    let goalHit=false;
+    if(!p.dayGoalDone&&Math.floor(Number(p.dayPerfect)||0)>=GOAL_PERFECT){p.dayGoalDone=true;goalHit=true;p.balance=Math.round((Number(p.balance||0)+GOAL_BONUS)*100)/100;sendToBank(p.name,"katies-cakes",2);}
+    p.dayResults=dayResults().slice();p.dayResults.push(stars);
+    p.dayCustomer=p.dayResults.length;
+    p.dayEarned=Math.round(((Number(p.dayEarned)||0)+earned+(goalHit?GOAL_BONUS:0))*100)/100;
+    lastDayCustomer=p.dayResults.length>=CUSTOMERS_PER_DAY;
+    persistCurrent();
+    awaitingNext=true;document.getElementById("packButton").disabled=true;
+    showResult(stars,perfect,notes,goalHit,earned+(goalHit?GOAL_BONUS:0),streakBonus);
+    renderDayCard();
+}
+function showResult(stars,perfect,notes,goalHit,total,streakBonus){
+    const card=document.getElementById("resultCard");card.hidden=false;
+    const face=document.getElementById("resultFace");
+    const happy=stars>=4;
+    face.textContent=currentCustomer.face;face.style.animation="none";void face.offsetWidth;face.style.animation=happy?"happyhop .7s ease 2":"sadwobble .8s ease";
+    const cf=document.getElementById("customerFace");cf.className="customer-face "+(happy?"happy":"sad");
+    setMood(perfect?"😍":stars===4?"😊":stars===3?"🙂":"😕");
+    const starBox=document.getElementById("resultStars");starBox.innerHTML="";
+    for(let i=0;i<5;i++){const s=document.createElement("span");s.textContent=i<stars?"⭐":"☆";starBox.appendChild(s);setTimeout(()=>{s.classList.add("pop");if(i<stars)sfx("star",0,i);},250+i*220);}
+    const lines={5:currentCustomer.name+': "Wow, it\'s PERFECT! Thank you!"',4:currentCustomer.name+': "Yummy! So close to perfect."',3:currentCustomer.name+': "Tasty! Check my order list next time."',2:currentCustomer.name+': "Thanks! Maybe read my order again?"'};
+    document.getElementById("resultText").textContent=lines[stars];
+    let reward=total>0?"You earned $"+total.toFixed(2)+" in bakery dollars!":"No bakery dollars this time.";
+    if(notes.length)reward+=" ("+notes.join(", ")+")";
+    const bankBits=[];if(perfect)bankBits.push("+2");if(streakBonus)bankBits.push("+2 streak bonus");if(goalHit)bankBits.push("+2 daily goal bonus");
+    if(goalHit)reward+=" 🎯 Daily goal done! +$"+GOAL_BONUS+".";
+    if(bankBits.length)reward+=" 🪙 "+bankBits.join(", ")+" coins for your Frogtastic bank.";
+    const box=document.getElementById("resultReward");box.innerHTML="";const r=document.createElement("span");r.className="coin-pop";r.textContent=reward;box.appendChild(r);
+    document.getElementById("review").textContent=perfect?"⭐⭐⭐⭐⭐ Perfect order! "+currentCustomer.name+" loved it!":"⭐".repeat(stars)+" "+stars+" stars! Check the order list for next time.";
+    if(perfect){confetti(90);sfx("win");frogHop();}else if(stars>=4)sfx("happy");else sfx("sad");
+    if(goalHit)setTimeout(()=>{confetti(60);showToast("🎯 Daily goal done! +$"+GOAL_BONUS);},700);
+    if(total>0)floatCoin("+$"+total.toFixed(2));
+    document.getElementById("nextCustomerButton").textContent=lastDayCustomer?"See today's results 🌙":"Next customer ➜";
+    setTimeout(()=>{card.scrollIntoView({behavior:"smooth",block:"nearest"});},150);
+}
+function nextCustomer(){
+    if(!awaitingNext)return;awaitingNext=false;hideResult();resetGame();
+    document.getElementById("review").textContent="Waiting for cake...";
+    if(lastDayCustomer){endDay();return;}
+    newOrder();
+}
+function endDay(){
+    const p=player();if(!p)return;
+    stopPatience();
+    const results=dayResults();
+    const day=dayNumber();
+    document.getElementById("summaryTitle").textContent="🌙 Day "+day+" is done!";
+    document.getElementById("summaryStars").textContent=results.map(s=>s>=5?"⭐":s>=4?"🌟":"🍰").join(" ");
+    const perfect=results.filter(s=>s>=5).length;
+    const list=document.getElementById("summaryList");list.innerHTML="";
+    ["🐸 Customers served: "+results.length,"⭐ Perfect cakes: "+perfect,"💰 Bakery dollars today: $"+(Number(p.dayEarned)||0).toFixed(2),p.dayGoalDone?"🎯 Daily goal: done!":"🎯 Daily goal: not yet, try tomorrow!","🔥 Best streak: "+(p.bestStreak||0)].forEach(t=>{const li=document.createElement("li");li.textContent=t;list.appendChild(li);});
+    const unlock=FLAVOURS.find(f=>f.unlockDay===day+1);
+    const banner=document.getElementById("unlockBanner");let bt=unlock?"🔓 New flavour unlocked: "+unlock.icon+" "+unlock.name+"!":"";
+    const extras=[];if(day+1===2)extras.push("🍫 customers start asking for flavours");if(day+1===3)extras.push("🌈 customers may ask about sprinkles");if(day+1===4)extras.push("🕯️ customers may ask for candles");
+    if(extras.length)bt+=(bt?" · ":"")+"New tomorrow: "+extras.join(", ");
+    banner.hidden=!bt;banner.textContent=bt;
+    document.getElementById("nextDayNum").textContent=day+1;
+    document.getElementById("dayOverlay").hidden=false;
+    document.getElementById("nextDayButton").focus();
+    sfx("win");confetti(70);
+}
+function startNextDay(){
+    const p=player();if(!p)return;
+    p.bakeryDay=dayNumber()+1;p.dayCustomer=0;p.dayResults=[];p.dayPerfect=0;p.dayGoalDone=false;p.dayEarned=0;
+    persistCurrent();lastDayCustomer=false;
+    document.getElementById("dayOverlay").hidden=true;
+    resetGame();renderFlavourButtons();newOrder();
+    const u=FLAVOURS.find(f=>f.unlockDay===dayNumber());if(u)showToast("🔓 "+u.icon+" "+u.name+" flavour unlocked!");
+}
+
+// ---------- Station tabs for phones ----------
+const workflow=document.getElementById("workflow");
+const stations=[...document.querySelectorAll(".station")];
+const tabsBox=document.getElementById("stationTabs");
+["🥣 Mix","🔷 Mould","🔥 Oven","🎨 Decorate","🎁 Pack"].forEach((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>goToStation(i));tabsBox.appendChild(b);});
+function goToStation(i,instant){const s=stations[i];if(!s)return;const left=s.offsetLeft-workflow.offsetLeft-(workflow.clientWidth-s.clientWidth)/2;workflow.scrollTo({left:Math.max(0,left),behavior:instant?"auto":"smooth"});updateTabs();}
+function updateTabs(){const mid=workflow.scrollLeft+workflow.clientWidth/2;let best=0,bd=Infinity;stations.forEach((s,i)=>{const c=s.offsetLeft-workflow.offsetLeft+s.clientWidth/2;const d=Math.abs(c-mid);if(d<bd){bd=d;best=i;}});[...tabsBox.children].forEach((b,i)=>b.classList.toggle("active",i===best));}
+workflow.addEventListener("scroll",()=>window.requestAnimationFrame(updateTabs),{passive:true});updateTabs();
+
+// ---------- Effects ----------
+function confetti(n){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const layer=document.getElementById("confettiLayer");const colors=["#ff8fc7","#ffd36b","#78df7b","#7ec8ff","#c7a0ff","#ff9a6b"];for(let i=0;i<n;i++){const c=document.createElement("div");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=colors[i%colors.length];c.style.animationDuration=(1.8+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.4)+"s";if(Math.random()<.3)c.style.borderRadius="50%";layer.appendChild(c);setTimeout(()=>c.remove(),4000);}}
+let toastTimer=null;function showToast(text){document.querySelectorAll(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";t.textContent=text;t.setAttribute("role","status");document.body.appendChild(t);clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.remove(),2600);}
+function floatCoin(text){const el=document.querySelector(".money");const r=el.getBoundingClientRect();const f=document.createElement("div");f.className="float-coin";f.textContent=text;f.style.left=(r.left)+"px";f.style.top=(r.bottom)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1500);}
+function frogHop(){const f=document.getElementById("katieFrog");f.classList.remove("hop");void f.offsetWidth;f.classList.add("hop");}
+
+// ---------- Sound (Web Audio, starts after a tap) ----------
+let audioCtx=null,soundOn=true;try{soundOn=localStorage.getItem("katiesCakesSoundV1")!=="off";}catch{}
+function unlockAudio(){try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC();}if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});}catch{}}
+document.addEventListener("pointerdown",unlockAudio,{passive:true});document.addEventListener("keydown",unlockAudio);
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem("katiesCakesSoundV1",soundOn?"on":"off");}catch{}updateSoundButton();if(soundOn){unlockAudio();sfx("pop");}}
+function updateSoundButton(){const b=document.getElementById("soundButton");b.textContent=soundOn?"🔊 Sound on":"🔇 Sound off";b.setAttribute("aria-pressed",String(!soundOn));}
+function tone(freq,start,dur,type,vol){if(!audioCtx)return;const t0=audioCtx.currentTime+start;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(freq,t0);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||0.18,t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+dur+0.05);}
+function noise(start,dur,vol){if(!audioCtx)return;const t0=audioCtx.currentTime+start;const len=Math.floor(audioCtx.sampleRate*dur);const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=audioCtx.createBufferSource();src.buffer=buf;const g=audioCtx.createGain();g.gain.value=vol||0.08;const f=audioCtx.createBiquadFilter();f.type="lowpass";f.frequency.value=900;src.connect(f).connect(g).connect(audioCtx.destination);src.start(t0);}
+function sfx(kind,delay,i){if(!soundOn)return;unlockAudio();if(!audioCtx)return;const d=delay||0;try{
+    if(kind==="tap")tone(520,d,.08,"triangle",.1);
+    else if(kind==="pop"){tone(660,d,.08,"sine",.15);tone(990,d+.06,.1,"sine",.12);}
+    else if(kind==="stir"){noise(d,.25,.07);tone(300,d,.12,"triangle",.06);}
+    else if(kind==="pour"){tone(400,d,.3,"sine",.1);tone(300,d+.15,.3,"sine",.08);}
+    else if(kind==="oven"){noise(d,.8,.05);}
+    else if(kind==="ding"){tone(1318,d,.9,"sine",.18);tone(1975,d,.6,"sine",.06);}
+    else if(kind==="sprinkle"){[0,.05,.1,.15,.2].forEach((s,k)=>tone(1200+k*180,d+s,.05,"square",.04));}
+    else if(kind==="star")tone([523,659,784,988,1175][i||0],d,.25,"triangle",.14);
+    else if(kind==="happy"){tone(659,d,.15,"sine",.14);tone(880,d+.15,.25,"sine",.14);}
+    else if(kind==="sad"){tone(392,d,.25,"sine",.12);tone(330,d+.25,.4,"sine",.12);}
+    else if(kind==="nope")tone(220,d,.2,"square",.06);
+    else if(kind==="win"){[523,659,784,1047].forEach((f,k)=>tone(f,d+.9+k*.12,.3,"triangle",.16));tone(1319,d+1.4,.6,"sine",.12);}
+}catch{}}
 
 // Frogtastic coin bank: coins earned here are added to the player's shared Frogtastic bank (Cloudflare).
 // Each reward gets a one-time eventId, waits in this browser if the internet drops, and is retried later.
