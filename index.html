@@ -520,18 +520,11 @@ body:has(#gameApp:not([hidden]))>h1{position:absolute;width:1px;height:1px;paddi
 .drawer-front{width:100%;background:linear-gradient(180deg,#d7a066,#a86a34);color:#fff6e8;border:2px solid #6b3c1c;border-radius:8px;min-height:48px;font-weight:800;}
 .drawer-knob{display:inline-block;width:16px;height:16px;border-radius:50%;background:#f0d7a8;border:2px solid #6b3c1c;margin-right:8px;vertical-align:middle;}
 .drawer-tray{margin-top:8px;background:#f6e2c4;border-radius:8px;padding:8px;}
-.fondant{width:84px;background:#fffaf2;border:2px solid #e0c49a;border-radius:12px;cursor:grab;color:#6b3e22;font-weight:700;padding:6px 4px;}
-.fondant-art{display:block;width:42px;height:36px;margin:0 auto 4px;position:relative;}
-.art-birthday{background:#f4c7d8;border-radius:8px 8px 4px 4px;box-shadow:inset 0 8px 0 #fff;}
-.art-birthday::after{content:"";position:absolute;left:18px;top:-8px;width:6px;height:12px;background:#f0d48a;border-radius:2px;}
-.art-frog{background:#78c86a;border-radius:50%;}
-.art-frog::before,.art-frog::after{content:"";position:absolute;top:-4px;width:12px;height:12px;background:#fff;border-radius:50%;border:2px solid #3d7a38;}
-.art-frog::before{left:4px;}.art-frog::after{right:4px;}
-.art-flower{background:#f2a0c0;border-radius:50%;box-shadow:10px 0 0 #f2a0c0,-10px 0 0 #f2a0c0,0 8px 0 #f2a0c0,0 -8px 0 #f7c0d4;}
-.art-flower::after{content:"";position:absolute;left:15px;top:12px;width:12px;height:12px;border-radius:50%;background:#f6d36a;}
-.art-star{background:#f2c14e;clip-path:polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%);}
-.topper{width:46px;height:42px;font-size:0;}
-.topper .fondant-art{margin:0;}
+.fondant{width:88px;background:linear-gradient(180deg,#fffdf8,#fff4e4);border:2px solid #e0c49a;border-radius:16px;cursor:grab;color:#6b3e22;font-weight:700;padding:7px 4px 6px;box-shadow:0 3px 0 #e8c99a;}
+.fondant-art{display:block;width:54px;height:50px;margin:0 auto 3px;position:relative;}
+.fondant-art svg{display:block;width:100%;height:100%;overflow:visible;}
+.topper{width:56px;height:52px;font-size:0;filter:drop-shadow(0 3px 2px rgba(90,45,20,.28));}
+.topper .fondant-art{width:56px;height:52px;margin:0;}
 .candle{width:10px;height:34px;background:linear-gradient(#fff8dc,#f0d48a);border-radius:3px;border:1px solid #d7b46a;}
 .candle::before{content:"";position:absolute;left:1px;top:-10px;width:7px;height:11px;border-radius:50% 50% 40% 40%;background:#ffb347;}
 .cake-box{width:min(280px,80vw);margin:8px auto;position:relative;}
@@ -753,10 +746,10 @@ body:has(#gameApp:not([hidden]))>h1{position:absolute;width:1px;height:1px;paddi
         <div class="fondant-drawer" id="fondantDrawer">
           <button type="button" class="drawer-front" id="drawerFront" aria-expanded="false"><span class="drawer-knob"></span>Fondant drawer</button>
           <div class="drawer-tray" id="drawerTray" hidden>
-            <button type="button" class="fondant" data-drag="fondant" data-topping="birthday" aria-label="Birthday fondant"><span class="fondant-art art-birthday"></span>Birthday</button>
-            <button type="button" class="fondant" data-drag="fondant" data-topping="frog" aria-label="Frog fondant"><span class="fondant-art art-frog"></span>Frog</button>
-            <button type="button" class="fondant" data-drag="fondant" data-topping="flower" aria-label="Flower fondant"><span class="fondant-art art-flower"></span>Flower</button>
-            <button type="button" class="fondant" data-drag="fondant" data-topping="star" aria-label="Star fondant"><span class="fondant-art art-star"></span>Star</button>
+            <button type="button" class="fondant" data-drag="fondant" data-topping="birthday" aria-label="Birthday fondant">Birthday</button>
+            <button type="button" class="fondant" data-drag="fondant" data-topping="frog" aria-label="Frog fondant">Frog</button>
+            <button type="button" class="fondant" data-drag="fondant" data-topping="flower" aria-label="Flower fondant">Flower</button>
+            <button type="button" class="fondant" data-drag="fondant" data-topping="star" aria-label="Star fondant">Star</button>
           </div>
         </div>
       </div>
@@ -1443,7 +1436,21 @@ function addSprinkles() {
   renderWants();
 }
 document.getElementById("sprinkleButton").addEventListener("click", addSprinkles);
-function fondantArt(id) { return '<span class="fondant-art art-' + id + '"></span>'; }
+function fondantArt(id) {
+  const art = {
+    birthday: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58.2" rx="19" ry="3.4" fill="#d9a0b4" opacity=".35"/><rect x="12" y="33" width="40" height="20" rx="7" fill="#f0b27a"/><rect x="12" y="24" width="40" height="16" rx="8" fill="#f7b3cc"/><ellipse cx="32" cy="24.5" rx="20" ry="7.2" fill="#fff7fb"/><path d="M14.5 26.5c1.4 5.4 3.8 5.4 5.2 0 1.6 6.2 4.4 6.2 6 0 1.4 5.4 3.8 5.4 5.4 0 1.6 6.2 4.4 6.2 6 0 1.4 4.8 3.6 4.8 5.2 0v3.2c0 2.2-1.4 3.4-3.2 3.4H17.6c-1.8 0-3.1-1.4-3.1-3.4z" fill="#fff7fb"/><ellipse cx="24.2" cy="39.2" rx="2.1" ry="2.4" fill="#5a3344"/><ellipse cx="39.8" cy="39.2" rx="2.1" ry="2.4" fill="#5a3344"/><circle cx="24.9" cy="38.4" r=".7" fill="#fff"/><circle cx="40.5" cy="38.4" r=".7" fill="#fff"/><ellipse cx="19.6" cy="42.6" rx="3.1" ry="1.7" fill="#f48fb1" opacity=".9"/><ellipse cx="44.4" cy="42.6" rx="3.1" ry="1.7" fill="#f48fb1" opacity=".9"/><path d="M28.4 43.6c2.1 2.6 5.1 2.6 7.2 0" fill="none" stroke="#5a3344" stroke-width="1.7" stroke-linecap="round"/><rect x="29.2" y="12.4" width="5.6" height="13.2" rx="2.2" fill="#ffe08a"/><rect x="29.2" y="16.4" width="5.6" height="2.5" fill="#f7a0c0"/><ellipse cx="32" cy="8.6" rx="4.1" ry="6" fill="#ffb347"/><ellipse cx="32" cy="9.6" rx="1.9" ry="3.1" fill="#fff4b8"/><circle cx="18.5" cy="22.2" r="1.2" fill="#fff"/><circle cx="45.2" cy="21.6" r="1.1" fill="#ffe08a"/><circle cx="22" cy="49.2" r="1.3" fill="#f7a0c0"/><circle cx="32" cy="50.2" r="1.3" fill="#7dce72"/><circle cx="42" cy="49.2" r="1.3" fill="#f2c14e"/></svg>',
+    frog: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="18" ry="3.4" fill="#3d7a38" opacity=".28"/><ellipse cx="16" cy="50" rx="8.5" ry="5.2" fill="#6fbf62"/><ellipse cx="48" cy="50" rx="8.5" ry="5.2" fill="#6fbf62"/><ellipse cx="32" cy="38" rx="22" ry="17.5" fill="#7ed36f"/><ellipse cx="32" cy="44.5" rx="12.5" ry="9" fill="#c8f0b4"/><circle cx="19.5" cy="21.5" r="11.2" fill="#7ed36f"/><circle cx="44.5" cy="21.5" r="11.2" fill="#7ed36f"/><circle cx="19.5" cy="21.5" r="7.6" fill="#fff"/><circle cx="44.5" cy="21.5" r="7.6" fill="#fff"/><circle cx="21.2" cy="22.6" r="3.7" fill="#2a2a2a"/><circle cx="46.2" cy="22.6" r="3.7" fill="#2a2a2a"/><circle cx="22.4" cy="21.2" r="1.35" fill="#fff"/><circle cx="47.4" cy="21.2" r="1.35" fill="#fff"/><ellipse cx="15.2" cy="39.5" rx="4.2" ry="2.4" fill="#f7a0b8"/><ellipse cx="48.8" cy="39.5" rx="4.2" ry="2.4" fill="#f7a0b8"/><circle cx="29.4" cy="36.2" r="1.1" fill="#3d7a38"/><circle cx="34.6" cy="36.2" r="1.1" fill="#3d7a38"/><path d="M24.5 41.2c4.2 6.2 10.8 6.2 15 0" fill="none" stroke="#2f5a2c" stroke-width="2.1" stroke-linecap="round"/><ellipse cx="24" cy="30" rx="5" ry="2.2" fill="#fff" opacity=".28"/></svg>',
+    flower: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="16" ry="3.2" fill="#c46a88" opacity=".28"/><ellipse cx="18" cy="50" rx="8" ry="4.2" fill="#7dce72" transform="rotate(-28 18 50)"/><g transform="translate(32 31)"><ellipse cx="0" cy="-14.5" rx="9.2" ry="13.2" fill="#f7a8c8"/><ellipse cx="0" cy="-14.5" rx="9.2" ry="13.2" fill="#f7a8c8" transform="rotate(72)"/><ellipse cx="0" cy="-14.5" rx="9.2" ry="13.2" fill="#f7a8c8" transform="rotate(144)"/><ellipse cx="0" cy="-14.5" rx="9.2" ry="13.2" fill="#f7a8c8" transform="rotate(216)"/><ellipse cx="0" cy="-14.5" rx="9.2" ry="13.2" fill="#f7a8c8" transform="rotate(288)"/><ellipse cx="0" cy="-14.5" rx="5.4" ry="8.2" fill="#ffd0e2" transform="rotate(0)"/><ellipse cx="0" cy="-14.5" rx="5.4" ry="8.2" fill="#ffd0e2" transform="rotate(72)"/><ellipse cx="0" cy="-14.5" rx="5.4" ry="8.2" fill="#ffd0e2" transform="rotate(144)"/><ellipse cx="0" cy="-14.5" rx="5.4" ry="8.2" fill="#ffd0e2" transform="rotate(216)"/><ellipse cx="0" cy="-14.5" rx="5.4" ry="8.2" fill="#ffd0e2" transform="rotate(288)"/><circle cx="0" cy="0" r="9.2" fill="#f6d36a"/><circle cx="0" cy="0" r="6.4" fill="#ffe59a"/><ellipse cx="-2.6" cy="-1.2" rx="1.5" ry="1.8" fill="#6b3e22"/><ellipse cx="2.6" cy="-1.2" rx="1.5" ry="1.8" fill="#6b3e22"/><circle cx="-2.1" cy="-1.8" r=".5" fill="#fff"/><circle cx="3.1" cy="-1.8" r=".5" fill="#fff"/><ellipse cx="-4.4" cy="1.8" rx="1.8" ry="1.1" fill="#f4a0b4" opacity=".9"/><ellipse cx="4.4" cy="1.8" rx="1.8" ry="1.1" fill="#f4a0b4" opacity=".9"/><path d="M-2.6 2.6c1.6 2 3.6 2 5.2 0" fill="none" stroke="#6b3e22" stroke-width="1.4" stroke-linecap="round"/></g></svg>',
+    star: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="16" ry="3.2" fill="#c9a03a" opacity=".3"/><path d="M32 6.5l6.4 13.8 15.1 1.8-11.2 10.2 3.1 14.9L32 39.8 18.6 47.2l3.1-14.9L10.5 22.1l15.1-1.8z" fill="#f2c14e"/><path d="M32 12.2l4.4 9.6 10.5 1.2-7.8 7.1 2.2 10.4L32 35.4l-9.3 5.1 2.2-10.4-7.8-7.1 10.5-1.2z" fill="#ffe08a"/><ellipse cx="26.4" cy="28.6" rx="2" ry="2.4" fill="#6b3e22"/><ellipse cx="37.6" cy="28.6" rx="2" ry="2.4" fill="#6b3e22"/><circle cx="27.1" cy="27.8" r=".7" fill="#fff"/><circle cx="38.3" cy="27.8" r=".7" fill="#fff"/><ellipse cx="23.2" cy="32.4" rx="2.6" ry="1.5" fill="#f4a0b4" opacity=".9"/><ellipse cx="40.8" cy="32.4" rx="2.6" ry="1.5" fill="#f4a0b4" opacity=".9"/><path d="M28.4 33.6c2.2 2.6 5 2.6 7.2 0" fill="none" stroke="#6b3e22" stroke-width="1.6" stroke-linecap="round"/><circle cx="46.5" cy="14" r="1.5" fill="#fff6c8"/><circle cx="50.2" cy="18.4" r=".9" fill="#fff6c8"/></svg>'
+  };
+  return '<span class="fondant-art art-' + id + '">' + (art[id] || "") + "</span>";
+}
+function fillFondantDrawer() {
+  document.querySelectorAll(".fondant").forEach(btn => {
+    const id = btn.dataset.topping;
+    btn.innerHTML = fondantArt(id) + (toppingNames[id] || id);
+  });
+}
 function placeFondant(id, x, y) {
   if (!baked || awaitingNext) return;
   if (!drawerOpen) { showToast("Open the fondant drawer first."); return; }
@@ -1524,8 +1531,8 @@ cake.addEventListener("pointermove", event => {
   if (!dragTopper) return;
   const rect = cake.getBoundingClientRect();
   const scale = icingCanvas.width / rect.width;
-  const x = Math.max(20, Math.min(250, (event.clientX - rect.left) * scale - dragOffset.x));
-  const y = Math.max(0, Math.min(150, (event.clientY - rect.top) * scale - dragOffset.y));
+  const x = Math.max(16, Math.min(228, (event.clientX - rect.left) * scale - dragOffset.x));
+  const y = Math.max(0, Math.min(148, (event.clientY - rect.top) * scale - dragOffset.y));
   dragTopper.style.left = x + "px";
   dragTopper.style.top = y + "px";
 });
@@ -1884,8 +1891,8 @@ function applyDrop(item, target, point) {
   else if (kind === "fondant" && onCake) {
     const rect = cake.getBoundingClientRect();
     const scale = icingCanvas.width / rect.width;
-    const x = Math.max(16, Math.min(240, (point.x - rect.left) * scale - 18));
-    const y = Math.max(8, Math.min(150, (point.y - rect.top) * scale - 16));
+    const x = Math.max(16, Math.min(228, (point.x - rect.left) * scale - 28));
+    const y = Math.max(8, Math.min(148, (point.y - rect.top) * scale - 26));
     placeFondant(item.dataset.topping, x, y);
   }
   else if (kind === "cake" && onBox) packCake();
@@ -1976,6 +1983,7 @@ toBox.addEventListener("click", () => {
 });
 
 renderFlavourButtons();
+fillFondantDrawer();
 setStep(1);
 // Frogtastic coin bank: coins earned here are added to the player's shared Frogtastic bank (Cloudflare).
 // Each reward gets a one-time eventId, waits in this browser if the internet drops, and is retried later.
