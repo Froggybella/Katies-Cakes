@@ -557,6 +557,9 @@ body:has(#gameApp:not([hidden]))>h1{position:absolute;width:1px;height:1px;paddi
 }
 
 #gameApp .next-customer,#dayOverlay button{background:linear-gradient(180deg,#c9843e,#a8642c);color:#fff8ec;border-radius:999px;}
+
+.baking-jazz{position:relative;z-index:2;width:168px;height:96px;margin:8px auto;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(60,30,10,.35);background:#2a1a12;border:3px solid #c9955c;}
+.baking-jazz iframe{width:162px;height:90px;border:0;display:block;}
 </style>
 <body>
 <h1>Katie's Cakes Bakery</h1>
@@ -599,6 +602,10 @@ body:has(#gameApp:not([hidden]))>h1{position:absolute;width:1px;height:1px;paddi
   </div>
   <div class="counter-space" aria-hidden="true"></div>
 </section>
+<div id="bakingJazz" class="baking-jazz" title="Baking jazz">
+  <div id="bakingJazzPlayer"></div>
+</div>
+
 <div id="gameApp" class="account-card" hidden>
   <div class="bakery-room" aria-hidden="true">
     <div class="beam"></div>
@@ -1796,6 +1803,7 @@ function toggleSound() {
   try { localStorage.setItem("katiesCakesSoundV1", soundOn ? "on" : "off"); } catch {}
   updateSoundButton();
   if (soundOn) { unlockAudio(); sfx("pop"); }
+  syncBakingJazz();
 }
 function updateSoundButton() {
   const b = document.getElementById("soundButton");
@@ -1977,6 +1985,69 @@ function saveBankQueue(q){try{localStorage.setItem(BANK_QUEUE,JSON.stringify(q.s
 function flushBank(){if(bankFlushing)return bankFlushing.then(()=>flushBank());bankFlushing=(async()=>{let last=null;for(const ev of bankQueue()){let res,data=null;try{res=await fetch(BANK_API+'/earn',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ev),credentials:'omit',signal:AbortSignal.timeout(8000)});data=await res.json()}catch{break}if(res.status===429||res.status>=500)break;saveBankQueue(bankQueue().filter(e=>e.eventId!==ev.eventId));if(res.ok&&data&&data.player&&!data.duplicate&&ev.name.toLowerCase()===data.player.key)last=data.player}return last})().finally(()=>{bankFlushing=null});return bankFlushing}
 function sendToBank(name,game,amount){name=String(name||'').trim().replace(/\s+/g,' ');amount=Math.floor(amount);if(name.length<2||name.length>30||!(amount>0))return Promise.resolve(null);const q=bankQueue();q.push({name,game,amount,eventId:crypto.randomUUID()});saveBankQueue(q);return flushBank()}
 window.addEventListener('online',()=>flushBank());if(bankQueue().length)flushBank();
+</script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+/* Background music: YouTube embed of "Cozy Baking Jazz with Snoopy".
+   The closest title match, Relaxing Baking Jazz with Snoopy (1wpG59VXjC0),
+   cannot be embedded because its owner disabled playback on other websites. */
+const BAKING_JAZZ_ID = "MSwVCpIxEpI";
+let jazzPlayer = null, jazzReady = false, jazzGesture = false;
+function syncBakingJazz() {
+  if (!jazzReady || !jazzPlayer) return;
+  try {
+    if (soundOn && jazzGesture) {
+      jazzPlayer.unMute();
+      jazzPlayer.playVideo();
+    } else {
+      jazzPlayer.pauseVideo();
+    }
+  } catch {}
+}
+function noteJazzGesture() {
+  jazzGesture = true;
+  syncBakingJazz();
+}
+document.addEventListener("pointerdown", noteJazzGesture, { passive: true });
+document.addEventListener("keydown", noteJazzGesture);
+document.addEventListener("touchstart", noteJazzGesture, { passive: true });
+function onYouTubeIframeAPIReady() {
+  jazzPlayer = new YT.Player("bakingJazzPlayer", {
+    width: 168,
+    height: 96,
+    videoId: BAKING_JAZZ_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      iv_load_policy: 3,
+      loop: 1,
+      playlist: BAKING_JAZZ_ID,
+      modestbranding: 1,
+      playsinline: 1,
+      rel: 0,
+      origin: location.origin
+    },
+    events: {
+      onReady: function (e) {
+        jazzReady = true;
+        try { e.target.setVolume(55); } catch {}
+        syncBakingJazz();
+      },
+      onStateChange: function (e) {
+        if (!window.YT) return;
+        if (e.data === YT.PlayerState.ENDED && soundOn && jazzGesture) {
+          try { jazzPlayer.seekTo(0); jazzPlayer.playVideo(); } catch {}
+        }
+        if ((e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING) && !(soundOn && jazzGesture)) {
+          try { jazzPlayer.pauseVideo(); } catch {}
+        }
+      }
+    }
+  });
+}
 </script>
 </body>
 </html>
